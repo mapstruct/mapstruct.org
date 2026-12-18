@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.15">
 <meta name="author" content="Gunnar Morling, Andreas Gudian, Sjaak Derksen, Filip Hrisafov and the MapStruct community">
-<title>MapStruct 1.7.0.Beta2 Reference Guide</title>
+<title>MapStruct 1.7.0.RC1 Reference Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -537,10 +537,10 @@ ga('send', 'pageview');
 </head>
 <body class="article toc2 toc-right">
 <div id="header">
-<h1>MapStruct 1.7.0.Beta2 Reference Guide</h1>
+<h1>MapStruct 1.7.0.RC1 Reference Guide</h1>
 <div class="details">
 <span id="author" class="author">Gunnar Morling, Andreas Gudian, Sjaak Derksen, Filip Hrisafov and the MapStruct community</span><br>
-<span id="revdate">2026-06-27</span>
+<span id="revdate">2026-12-18</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -787,7 +787,7 @@ or, better yet, help the community and send a pull request for fixing it!</p>
 </pre></td>
   <td class="code"><pre>...
 <span class="tag">&lt;properties&gt;</span>
-    <span class="tag">&lt;org.mapstruct.version&gt;</span>1.7.0.Beta2<span class="tag">&lt;/org.mapstruct.version&gt;</span>
+    <span class="tag">&lt;org.mapstruct.version&gt;</span>1.7.0.RC1<span class="tag">&lt;/org.mapstruct.version&gt;</span>
 <span class="tag">&lt;/properties&gt;</span>
 ...
 <span class="tag">&lt;dependencies&gt;</span>
@@ -931,8 +931,8 @@ dependencies {
 <span class="tag">&lt;javac</span>
     <span class="attribute-name">srcdir</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">src/main/java</span><span class="delimiter">&quot;</span></span>
     <span class="attribute-name">destdir</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">target/classes</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">classpath</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">path/to/mapstruct-1.7.0.Beta2.jar</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
-    <span class="tag">&lt;compilerarg</span> <span class="attribute-name">line</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">-processorpath path/to/mapstruct-processor-1.7.0.Beta2.jar</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
+    <span class="attribute-name">classpath</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">path/to/mapstruct-1.7.0.RC1.jar</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
+    <span class="tag">&lt;compilerarg</span> <span class="attribute-name">line</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">-processorpath path/to/mapstruct-processor-1.7.0.RC1.jar</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
     <span class="tag">&lt;compilerarg</span> <span class="attribute-name">line</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">-s target/generated-sources</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
 <span class="tag">&lt;/javac&gt;</span>
 ...</pre></td>
@@ -1224,7 +1224,7 @@ disableBuilders</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>mapstruct.
 disableJSpecify</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>If set to <code>true</code>, MapStruct ignores all JSpecify nullness annotations (<code>@NonNull</code>, <code>@Nullable</code>, <code>@NullMarked</code>, <code>@NullUnmarked</code>) when deciding whether to generate null checks and does not raise the compilation error for a nullable source mapped to a <code>@NonNull</code> constructor parameter. Null-check generation falls back to the <code>NullValueCheckStrategy</code>-driven behavior.</p>
+<p>If set to <code>true</code>, MapStruct ignores all JSpecify nullness annotations (<code>@NonNull</code>, <code>@Nullable</code>, <code>@NullMarked</code>, <code>@NullUnmarked</code>) when deciding whether to generate null checks, does not raise the compilation error for a nullable source mapped to a <code>@NonNull</code> constructor parameter and does not add JSpecify nullness annotations to the generated code. Null-check generation falls back to the <code>NullValueCheckStrategy</code>-driven behavior.</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
 </tr>
@@ -2452,6 +2452,21 @@ When there are multiple constructors then the following is done to pick the one 
 <p>If there are multiple eligible constructors then there will be a compilation error due to ambiguous constructors. In order to break the ambiguity an annotation <em>named</em> <code>@Default</code> (from any package, see <a href="#non-shipped-annotations">Non-shipped annotations</a>) can used.</p>
 </li>
 </ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>For Kotlin types (when <code>org.jetbrains.kotlin:kotlin-metadata-jvm</code> is available, see <a href="#kotlin-setup">Kotlin Support</a>), deprecated secondary constructors are not considered.
+This includes the parameterless constructor generated by the Kotlin <code>no-arg</code> compiler plugin (e.g. applied through <code>kotlin("plugin.jpa")</code>), which is meant for frameworks such as JPA only.</p>
+</div>
+</td>
+</tr>
+</table>
 </div>
 <div class="exampleblock">
 <div class="title">Example 21. Deciding which constructor to use</div>
@@ -4200,7 +4215,7 @@ In that case utilize the <code>InjectionStrategy#SETTER</code> strategy.</p>
 <p>Between <code>java.time.LocalDate</code>, <code>java.time.LocalDateTime</code> and <code>javax.xml.datatype.XMLGregorianCalendar</code>.</p>
 </li>
 <li>
-<p>Between <code>java.time.ZonedDateTime</code>, <code>java.time.LocalDateTime</code>, <code>java.time.LocalDate</code>, <code>java.time.LocalTime</code> from Java 8 Date-Time package and <code>String</code>. A format string as understood by <code>java.text.SimpleDateFormat</code> can be specified via the <code>dateFormat</code> option (see above).</p>
+<p>Between <code>java.time.ZonedDateTime</code>, <code>java.time.OffsetDateTime</code>, <code>java.time.LocalDateTime</code>, <code>java.time.LocalDate</code>, <code>java.time.LocalTime</code>, <code>java.time.OffsetTime</code> from Java 8 Date-Time package and <code>String</code>. A format string as understood by <code>java.text.SimpleDateFormat</code> can be specified via the <code>dateFormat</code> option (see above).</p>
 </li>
 <li>
 <p>Between <code>java.time.Instant</code>, <code>java.time.Duration</code>, <code>java.time.Period</code> from Java 8 Date-Time package and <code>String</code> using the <code>parse</code> method in each class to map from <code>String</code> and using <code>toString</code> to map into <code>String</code>.</p>
@@ -5083,7 +5098,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 </td>
 <td class="content">
 <div class="paragraph">
-<p>When working with JAXB, e.g. when converting a <code>String</code> to a corresponding <code>JAXBElement&lt;String&gt;</code>, MapStruct will take the <code>scope</code> and <code>name</code> attributes of <code>@XmlElementDecl</code> annotations into account when looking for a mapping method. This makes sure that the created <code>JAXBElement</code> instances will have the right QNAME value. You can find a test which maps JAXB objects <a href="https://github.com/mapstruct/mapstruct/blob/1.7.0.Beta2/integrationtest/src/test/resources/jaxbTest/src/test/java/org/mapstruct/itest/jaxb/JaxbBasedMapperTest.java">here</a>.</p>
+<p>When working with JAXB, e.g. when converting a <code>String</code> to a corresponding <code>JAXBElement&lt;String&gt;</code>, MapStruct will take the <code>scope</code> and <code>name</code> attributes of <code>@XmlElementDecl</code> annotations into account when looking for a mapping method. This makes sure that the created <code>JAXBElement</code> instances will have the right QNAME value. You can find a test which maps JAXB objects <a href="https://github.com/mapstruct/mapstruct/blob/1.7.0.RC1/integrationtest/src/test/resources/jaxbTest/src/test/java/org/mapstruct/itest/jaxb/JaxbBasedMapperTest.java">here</a>.</p>
 </div>
 </td>
 </tr>
@@ -5644,6 +5659,11 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 28
 29
 30
+31
+32
+33
+34
+35
 </pre></td>
   <td class="code"><pre><span class="comment">//GENERATED CODE</span>
 <span class="annotation">@Override</span>
@@ -5655,7 +5675,12 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
     <span class="predefined-type">Set</span>&lt;<span class="predefined-type">String</span>&gt; set = <span class="keyword">new</span> <span class="predefined-type">LinkedHashSet</span>&lt;<span class="predefined-type">String</span>&gt;();
 
     <span class="keyword">for</span> ( <span class="predefined-type">Integer</span> integer : integers ) {
-        set.add( <span class="predefined-type">String</span>.valueOf( integer ) );
+        <span class="keyword">if</span> ( integer != <span class="predefined-constant">null</span> ) {
+            set.add( <span class="predefined-type">String</span>.valueOf( integer ) );
+        }
+        <span class="keyword">else</span> {
+            set.add( <span class="predefined-constant">null</span> );
+        }
     }
 
     <span class="keyword">return</span> set;
@@ -5679,6 +5704,9 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 </div>
 </div>
 </div>
+</div>
+<div class="paragraph">
+<p>Note that a <code>null</code> element is not passed to a conversion (or to a method that does not accept <code>null</code>, e.g. a method with a JSpecify <code>@NonNull</code> parameter), but is added as <code>null</code> to the target collection. This way the target collection has the same size as the source collection. The same applies to arrays and streams. Methods that accept <code>null</code>, like <code>carToCarDto()</code> above, are called with the <code>null</code> element.</p>
 </div>
 <div class="paragraph">
 <p>Note that MapStruct will look for a collection mapping method with matching parameter and return type, when mapping a collection-typed attribute of a bean, e.g. from <code>Car#passengers</code> (of type <code>List&lt;Person&gt;</code>) to <code>CarDto#passengers</code> (of type <code>List&lt;PersonDto&gt;</code>).</p>
@@ -5797,6 +5825,14 @@ carDto.getPassengers().addAll( personsToPersonDtos( car.getPassengers() ) );
 23
 24
 25
+26
+27
+28
+29
+30
+31
+32
+33
 </pre></td>
   <td class="code"><pre><span class="comment">//GENERATED CODE</span>
 <span class="annotation">@Override</span>
@@ -5809,16 +5845,24 @@ carDto.getPassengers().addAll( personsToPersonDtos( car.getPassengers() ) );
 
     <span class="keyword">for</span> ( <span class="predefined-type">Map</span>.Entry&lt;<span class="predefined-type">String</span>, <span class="predefined-type">String</span>&gt; entry : source.entrySet() ) {
 
-        <span class="predefined-type">Long</span> key = <span class="predefined-type">Long</span>.parseLong( entry.getKey() );
-        <span class="predefined-type">Date</span> value;
-        <span class="keyword">try</span> {
-            value = <span class="keyword">new</span> <span class="predefined-type">SimpleDateFormat</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">dd.MM.yyyy</span><span class="delimiter">&quot;</span></span> ).parse( entry.getValue() );
+        <span class="predefined-type">Long</span> key = <span class="predefined-constant">null</span>;
+        <span class="keyword">if</span> ( entry.getKey() != <span class="predefined-constant">null</span> ) {
+            key = <span class="predefined-type">Long</span>.parseLong( entry.getKey() );
         }
-        <span class="keyword">catch</span>( <span class="exception">ParseException</span> e ) {
-            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">RuntimeException</span>( e );
-        }
+        <span class="keyword">if</span> ( entry.getValue() != <span class="predefined-constant">null</span> ) {
+            <span class="predefined-type">Date</span> value;
+            <span class="keyword">try</span> {
+                value = <span class="keyword">new</span> <span class="predefined-type">SimpleDateFormat</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">dd.MM.yyyy</span><span class="delimiter">&quot;</span></span> ).parse( entry.getValue() );
+            }
+            <span class="keyword">catch</span>( <span class="exception">ParseException</span> e ) {
+                <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">RuntimeException</span>( e );
+            }
 
-        map.put( key, value );
+            map.put( key, value );
+        }
+        <span class="keyword">else</span> {
+            map.put( key, <span class="predefined-constant">null</span> );
+        }
     }
 
     <span class="keyword">return</span> map;
@@ -5827,6 +5871,9 @@ carDto.getPassengers().addAll( personsToPersonDtos( car.getPassengers() ) );
 </div>
 </div>
 </div>
+</div>
+<div class="paragraph">
+<p>In the same way as for iterables, a <code>null</code> key or value is not passed to a conversion (or to a method that does not accept <code>null</code>), but is put as <code>null</code> into the target map, so no entries are lost.</p>
 </div>
 </div>
 <div class="sect2">
@@ -6184,14 +6231,6 @@ collection when doing <code>Stream</code> to <code>Iterable</code> mapping.</p>
 18
 19
 20
-21
-22
-23
-24
-25
-26
-27
-28
 </pre></td>
   <td class="code"><pre><span class="comment">// GENERATED CODE</span>
 <span class="directive">public</span> <span class="type">class</span> <span class="class">OrderMapperImpl</span> <span class="directive">implements</span> OrderMapper {
@@ -6202,29 +6241,37 @@ collection when doing <code>Stream</code> to <code>Iterable</code> mapping.</p>
             <span class="keyword">return</span> <span class="predefined-constant">null</span>;
         }
 
-        ExternalOrderType externalOrderType_;
+        ExternalOrderType externalOrderType = <span class="keyword">switch</span> ( orderType ) {
+            <span class="keyword">case</span> EXTRA -&gt; ExternalOrderType.SPECIAL;
+            <span class="keyword">case</span> STANDARD -&gt; ExternalOrderType.DEFAULT;
+            <span class="keyword">case</span> NORMAL -&gt; ExternalOrderType.DEFAULT;
+            <span class="keyword">case</span> RETAIL -&gt; ExternalOrderType.RETAIL;
+            <span class="keyword">case</span> B2B -&gt; ExternalOrderType.B2B;
+        };
 
-        <span class="keyword">switch</span> ( orderType ) {
-            <span class="keyword">case</span> EXTRA: externalOrderType_ = ExternalOrderType.SPECIAL;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> STANDARD: externalOrderType_ = ExternalOrderType.DEFAULT;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> NORMAL: externalOrderType_ = ExternalOrderType.DEFAULT;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> RETAIL: externalOrderType_ = ExternalOrderType.RETAIL;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> B2B: externalOrderType_ = ExternalOrderType.B2B;
-            <span class="keyword">break</span>;
-            <span class="keyword">default</span>: <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + orderType );
-        }
-
-        <span class="keyword">return</span> externalOrderType_;
+        <span class="keyword">return</span> externalOrderType;
     }
 }</pre></td>
 </tr></table></code></pre>
 </div>
 </div>
 </div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>When the source level of the compilation is Java 14 or later, MapStruct generates a switch expression, as shown above.
+When all constants of the source enum are mapped, no <code>default</code> branch is generated.
+For older source levels, a classic <code>switch</code> statement with a <code>default</code> branch is generated instead.</p>
+</div>
+</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
 <p>By default an error will be raised by MapStruct in case a constant of the source enum type does not have a corresponding constant with the same name in the target type and also is not mapped to another constant via <code>@ValueMapping</code>. This ensures that all constants are mapped in a safe and predictable manner. The generated
@@ -6326,11 +6373,6 @@ mapping method will throw an <code>IllegalStateException</code> if for some reas
 17
 18
 19
-20
-21
-22
-23
-24
 </pre></td>
   <td class="code"><pre><span class="comment">// GENERATED CODE</span>
 <span class="directive">public</span> <span class="type">class</span> <span class="class">SpecialOrderMapperImpl</span> <span class="directive">implements</span> SpecialOrderMapper {
@@ -6341,19 +6383,14 @@ mapping method will throw an <code>IllegalStateException</code> if for some reas
             <span class="keyword">return</span> ExternalOrderType.DEFAULT;
         }
 
-        ExternalOrderType externalOrderType_;
+        ExternalOrderType externalOrderType = <span class="keyword">switch</span> ( orderType ) {
+            <span class="keyword">case</span> STANDARD -&gt; <span class="predefined-constant">null</span>;
+            <span class="keyword">case</span> RETAIL -&gt; ExternalOrderType.RETAIL;
+            <span class="keyword">case</span> B2B -&gt; ExternalOrderType.B2B;
+            <span class="keyword">default</span> -&gt; ExternalOrderType.SPECIAL;
+        };
 
-        <span class="keyword">switch</span> ( orderType ) {
-            <span class="keyword">case</span> STANDARD: externalOrderType_ = <span class="predefined-constant">null</span>;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> RETAIL: externalOrderType_ = ExternalOrderType.RETAIL;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> B2B: externalOrderType_ = ExternalOrderType.B2B;
-            <span class="keyword">break</span>;
-            <span class="keyword">default</span>: externalOrderType_ = ExternalOrderType.SPECIAL;
-        }
-
-        <span class="keyword">return</span> externalOrderType_;
+        <span class="keyword">return</span> externalOrderType;
     }
 }</pre></td>
 </tr></table></code></pre>
@@ -6422,9 +6459,6 @@ mapping method will throw an <code>IllegalStateException</code> if for some reas
 16
 17
 18
-19
-20
-21
 </pre></td>
   <td class="code"><pre><span class="comment">// GENERATED CODE</span>
 <span class="directive">public</span> <span class="type">class</span> <span class="class">SpecialOrderMapperImpl</span> <span class="directive">implements</span> SpecialOrderMapper {
@@ -6435,14 +6469,11 @@ mapping method will throw an <code>IllegalStateException</code> if for some reas
             <span class="keyword">return</span> <span class="predefined-constant">null</span>;
         }
 
-        ExternalOrderType externalOrderType;
-
-        <span class="keyword">switch</span> ( orderType ) {
-            <span class="keyword">case</span> STANDARD: externalOrderType = ExternalOrderType.DEFAULT;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> C2C: <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + orderType );
-            <span class="keyword">default</span>: <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + orderType );
-        }
+        ExternalOrderType externalOrderType = <span class="keyword">switch</span> ( orderType ) {
+            <span class="keyword">case</span> STANDARD -&gt; ExternalOrderType.DEFAULT;
+            <span class="keyword">case</span> C2C -&gt; <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + orderType );
+            <span class="keyword">default</span> -&gt; <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + orderType );
+        };
 
         <span class="keyword">return</span> externalOrderType;
     }
@@ -6615,16 +6646,6 @@ E.g. a suffix needs to be applied to map from the source into the target enum.</
 29
 30
 31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
 </pre></td>
   <td class="code"><pre><span class="comment">// GENERATED CODE</span>
 <span class="directive">public</span> <span class="type">class</span> <span class="class">CheeseSuffixMapperImpl</span> <span class="directive">implements</span> CheeseSuffixMapper {
@@ -6635,15 +6656,10 @@ E.g. a suffix needs to be applied to map from the source into the target enum.</
             <span class="keyword">return</span> <span class="predefined-constant">null</span>;
         }
 
-        CheeseTypeSuffixed cheeseTypeSuffixed;
-
-        <span class="keyword">switch</span> ( cheese ) {
-            <span class="keyword">case</span> BRIE: cheeseTypeSuffixed = CheeseTypeSuffixed.BRIE_TYPE;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> ROQUEFORT: cheeseTypeSuffixed = CheeseTypeSuffixed.ROQUEFORT_TYPE;
-            <span class="keyword">break</span>;
-            <span class="keyword">default</span>: <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + cheese );
-        }
+        CheeseTypeSuffixed cheeseTypeSuffixed = <span class="keyword">switch</span> ( cheese ) {
+            <span class="keyword">case</span> BRIE -&gt; CheeseTypeSuffixed.BRIE_TYPE;
+            <span class="keyword">case</span> ROQUEFORT -&gt; CheeseTypeSuffixed.ROQUEFORT_TYPE;
+        };
 
         <span class="keyword">return</span> cheeseTypeSuffixed;
     }
@@ -6654,15 +6670,10 @@ E.g. a suffix needs to be applied to map from the source into the target enum.</
             <span class="keyword">return</span> <span class="predefined-constant">null</span>;
         }
 
-        CheeseType cheeseType;
-
-        <span class="keyword">switch</span> ( cheese ) {
-            <span class="keyword">case</span> BRIE_TYPE: cheeseType = CheeseType.BRIE;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> ROQUEFORT_TYPE: cheeseType = CheeseType.ROQUEFORT;
-            <span class="keyword">break</span>;
-            <span class="keyword">default</span>: <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + cheese );
-        }
+        CheeseType cheeseType = <span class="keyword">switch</span> ( cheese ) {
+            <span class="keyword">case</span> BRIE_TYPE -&gt; CheeseType.BRIE;
+            <span class="keyword">case</span> ROQUEFORT_TYPE -&gt; CheeseType.ROQUEFORT;
+        };
 
         <span class="keyword">return</span> cheeseType;
     }
@@ -7329,6 +7340,47 @@ If you try to map a <code>GrapeDto</code> it would still turn it into a <code>Fr
 Adding the missing (<code>@SubclassMapping</code>) for it will fix that.</p>
 </div>
 <div class="paragraph">
+<p>The exception that is thrown can be changed with <code>subclassExhaustiveException</code>, which can also be set at the <code>@MapperConfig</code>, <code>@Mapper</code> or <code>@BeanMapping</code> annotations.
+The exception class needs a constructor that takes the exception message as a single <code>String</code> argument.</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 105. Throwing a custom exception for unknown subclasses</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><table class="CodeRay"><tr>
+  <td class="line-numbers"><pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+</pre></td>
+  <td class="code"><pre><span class="annotation">@Mapper</span>(
+    subclassExhaustiveStrategy = SubclassExhaustiveStrategy.RUNTIME_EXCEPTION,
+    subclassExhaustiveException = UnsupportedFruitException.class
+)
+<span class="directive">public</span> <span class="type">interface</span> <span class="class">FruitMapper</span> {
+
+    <span class="annotation">@SubclassMapping</span>( source = AppleDto.class, target = Apple.class )
+    <span class="annotation">@SubclassMapping</span>( source = BananaDto.class, target = Banana.class )
+    Fruit map( FruitDto source );
+
+}</pre></td>
+</tr></table></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>With this mapper, passing a <code>GrapeDto</code> results in an <code>UnsupportedFruitException</code>.</p>
+</div>
+<div class="paragraph">
 <p><a href="#selection-based-on-qualifiers">Mapping method selection based on qualifiers</a> can be used to further control which methods may be chosen to map a specific subclass. For that, you will need to use one of <code>SubclassMapping#qualifiedByName</code> or <code>SubclassMapping#qualifiedBy</code>.</p>
 </div>
 <div class="admonitionblock tip">
@@ -7368,7 +7420,7 @@ The same issue exists for the <code>@Context</code> and <code>@TargetType</code>
 <p>When result types have an inheritance relation, selecting either mapping method (<code>@Mapping</code>) or a factory method (<code>@BeanMapping</code>) can become ambiguous. Suppose an Apple and a Banana, which are both specializations of Fruit.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 105. Specifying the result type of a bean mapping method</div>
+<div class="title">Example 106. Specifying the result type of a bean mapping method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7725,9 +7777,191 @@ This rule applies uniformly to bean, iterable, map, and stream mapping methods.<
 </div>
 </div>
 <div class="sect3">
-<h4 id="_disabling_jspecify_support"><a class="anchor" href="#_disabling_jspecify_support"></a>10.10.6. Disabling JSpecify support</h4>
+<h4 id="_method_calls"><a class="anchor" href="#_method_calls"></a>10.10.6. Method calls</h4>
 <div class="paragraph">
-<p>All JSpecify-driven inference can be turned off by setting the processor option <code>-Amapstruct.disableJSpecify=true</code>. With the option enabled, MapStruct ignores every JSpecify annotation (<code>@NonNull</code>, <code>@Nullable</code>, <code>@NullMarked</code>, <code>@NullUnmarked</code>) and the compilation error for nullable sources mapped to <code>@NonNull</code> constructor parameters is not raised. Null-check generation falls back to the pre-JSpecify behavior driven by <code>NullValueCheckStrategy</code>. Use this flag when you need to freeze MapStruct&#8217;s null-handling behavior while JSpecify annotations exist elsewhere on the classpath.</p>
+<p>When MapStruct calls a method, such as a mapping method of the mapper, a method of a used mapper or a built-in conversion method, it only passes <code>null</code> to it when the parameter accepts <code>null</code>.
+If the parameter is <code>@NonNull</code> and the value can be <code>null</code>, a null check is added before the call.</p>
+</div>
+<div class="paragraph">
+<p>When the result of a method is passed on to a second method or to a conversion, the result of the first method can be <code>null</code> while the second step does not accept <code>null</code>.
+In that case MapStruct generates a private helper method that only applies the second step to a non-null result:</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 107. Mapper combining a method with a conversion</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><table class="CodeRay"><tr>
+  <td class="line-numbers"><pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+</pre></td>
+  <td class="code"><pre><span class="annotation">@Mapper</span>
+<span class="directive">public</span> <span class="type">interface</span> <span class="class">CarMapper</span> {
+
+    <span class="annotation">@Named</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">seats</span><span class="delimiter">&quot;</span></span>)
+    <span class="keyword">default</span> <span class="annotation">@Nullable</span> <span class="predefined-type">Integer</span> parseSeats(<span class="annotation">@Nullable</span> <span class="predefined-type">String</span> seats) {
+        <span class="keyword">return</span> seats == <span class="predefined-constant">null</span> || seats.isEmpty() ? <span class="predefined-constant">null</span> : <span class="predefined-type">Integer</span>.valueOf( seats );
+    }
+
+    <span class="annotation">@Mapping</span>(target = <span class="string"><span class="delimiter">&quot;</span><span class="content">seatCount</span><span class="delimiter">&quot;</span></span>, source = <span class="string"><span class="delimiter">&quot;</span><span class="content">seats</span><span class="delimiter">&quot;</span></span>, qualifiedByName = <span class="string"><span class="delimiter">&quot;</span><span class="content">seats</span><span class="delimiter">&quot;</span></span>) <span class="comment">// long seatCount</span>
+    <span class="type">void</span> updateCarDto(Car car, <span class="annotation">@MappingTarget</span> CarDto carDto);
+}</pre></td>
+</tr></table></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="title">Example 108. Generated helper method</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><table class="CodeRay"><tr>
+  <td class="line-numbers"><pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+</pre></td>
+  <td class="code"><pre><span class="comment">// GENERATED CODE</span>
+<span class="directive">public</span> <span class="type">class</span> <span class="class">CarMapperImpl</span> <span class="directive">implements</span> CarMapper {
+
+    <span class="annotation">@Override</span>
+    <span class="directive">public</span> <span class="type">void</span> updateCarDto(Car car, CarDto carDto) {
+        <span class="keyword">if</span> ( car == <span class="predefined-constant">null</span> ) {
+            <span class="keyword">return</span>;
+        }
+
+        <span class="predefined-type">Long</span> seatCount = parseSeatsTolong( car.getSeats() );
+        <span class="keyword">if</span> ( seatCount != <span class="predefined-constant">null</span> ) {
+            carDto.setSeatCount( seatCount );
+        }
+    }
+
+    <span class="directive">private</span> <span class="predefined-type">Long</span> parseSeatsTolong(<span class="predefined-type">String</span> seats) {
+        <span class="predefined-type">Integer</span> integer = parseSeats( seats );
+        <span class="keyword">if</span> ( integer == <span class="predefined-constant">null</span> ) {
+            <span class="keyword">return</span> <span class="predefined-constant">null</span>;
+        }
+        <span class="keyword">return</span> integer.longValue();
+    }
+}</pre></td>
+</tr></table></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>For a primitive target the helper returns the wrapper type, so the regular null handling of the target property applies to a <code>null</code> result: in the example above an existing <code>seatCount</code> is kept.
+The helper for a method combined with a conversion is also generated for mappers that do not use JSpecify, as the result of a method without nullability information can be <code>null</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_arrays"><a class="anchor" href="#_arrays"></a>10.10.7. Arrays</h4>
+<div class="paragraph">
+<p>For arrays the position of the annotation matters (see the <a href="https://jspecify.dev/docs/user-guide/">JSpecify user guide</a>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>@Nullable String[]</code>: the elements can be <code>null</code>, the array itself is <code>@NonNull</code> (in a <code>@NullMarked</code> scope)</p>
+</li>
+<li>
+<p><code>String @Nullable []</code>: the array itself can be <code>null</code>, the elements are <code>@NonNull</code> (in a <code>@NullMarked</code> scope)</p>
+</li>
+<li>
+<p><code>@Nullable String @Nullable []</code>: both the array and the elements can be <code>null</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>MapStruct uses the nullability of the array for the null check of the array itself and the nullability of the elements for the null checks of the elements.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The nullability of type arguments, e.g. <code>List&lt;@Nullable String&gt;</code>, is not taken into account yet.
+The elements of iterables, streams and maps are treated as nullable, see <a href="#mapping-collections">Mapping collections</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_value_mappings"><a class="anchor" href="#_value_mappings"></a>10.10.8. Value mappings</h4>
+<div class="paragraph">
+<p>For value mapping methods (see <a href="#mapping-enum-types">Mapping Values</a>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If the source parameter is <code>@NonNull</code>, no null check is generated for the source. A <code>@ValueMapping(source = MappingConstants.NULL, &#8230;&#8203;)</code> can never be applied in that case, so it is ignored and a warning is reported.</p>
+</li>
+<li>
+<p>If the return type is <code>@NonNull</code>, a compilation error is reported when the method could return <code>null</code>: either when a <code>null</code> source would be mapped to <code>null</code> (define a <code>@ValueMapping(source = MappingConstants.NULL, target = &#8230;&#8203;)</code> or a custom <code>EnumMappingStrategy</code>), or when a source is explicitly mapped to <code>MappingConstants.NULL</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_generated_code"><a class="anchor" href="#_generated_code"></a>10.10.9. Generated code</h4>
+<div class="paragraph">
+<p>When JSpecify is available on the compile classpath, MapStruct adds JSpecify nullness annotations to the generated code:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>@NonNull</code> on parameters and return types whose nullability is known to be non-null — either because the source code declares it (an explicit <code>@NonNull</code> annotation or a <code>@NullMarked</code> scope) or because MapStruct guarantees it for the generated method (for example the parameters of built-in conversion methods, or the return type of a method that returns a non-null default value when <code>NullValueMappingStrategy.RETURN_DEFAULT</code> applies)</p>
+</li>
+<li>
+<p><code>@Nullable</code> on parameters and return types whose nullability is known to be nullable, when the generated code lies within a <code>@NullMarked</code> scope</p>
+</li>
+<li>
+<p><code>@NullMarked</code> or <code>@NullUnmarked</code> on the generated class or method, where the corresponding scope annotation is used in the source code</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This applies to every generated method, including generated helper methods, built-in conversion methods and methods that return a default value. Because it only depends on JSpecify being on the compile classpath, it also applies to mappers that do not use JSpecify themselves (for example when JSpecify arrives transitively via Guava or Spring 7). If JSpecify is not on the compile classpath, no JSpecify annotations are added to the generated code. See <code>Disabling JSpecify support</code> below for how to suppress this and all other JSpecify-driven behavior.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_disabling_jspecify_support"><a class="anchor" href="#_disabling_jspecify_support"></a>10.10.10. Disabling JSpecify support</h4>
+<div class="paragraph">
+<p>All JSpecify-driven behavior can be turned off by setting the processor option <code>-Amapstruct.disableJSpecify=true</code>. With the option enabled, MapStruct ignores every JSpecify annotation (<code>@NonNull</code>, <code>@Nullable</code>, <code>@NullMarked</code>, <code>@NullUnmarked</code>), the compilation error for nullable sources mapped to <code>@NonNull</code> constructor parameters is not raised and no JSpecify annotations are added to the generated code. Null-check generation then only depends on the <code>NullValueCheckStrategy</code> and on the nullability that MapStruct knows itself (e.g. for primitive types and built-in conversion methods). Use this flag when you need to freeze MapStruct&#8217;s null-handling behavior while JSpecify annotations exist elsewhere on the classpath.</p>
 </div>
 </div>
 </div>
@@ -7781,7 +8015,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>e.g. if you only want to map a String property when it is not <code>null</code> and not empty then you can do something like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 106. Mapper using custom condition check method</div>
+<div class="title">Example 109. Mapper using custom condition check method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7816,7 +8050,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>The generated mapper will look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 107. Custom condition check in generated implementation</div>
+<div class="title">Example 110. Custom condition check in generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7871,7 +8105,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>When using this in combination with an update mapping method it will replace the <code>null-check</code> there, for example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 108. Update mapper using custom condition check method</div>
+<div class="title">Example 111. Update mapper using custom condition check method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7906,7 +8140,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>The generated update mapper will look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 109. Custom condition check in generated implementation</div>
+<div class="title">Example 112. Custom condition check in generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7961,7 +8195,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>Additionally <code>@TargetPropertyName</code> or <code>@SourcePropertyName</code> of type <code>java.lang.String</code> can be used in custom condition check method:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 110. Mapper using custom condition check method with <code>@TargetPropertyName</code> and <code>@SourcePropertyName</code></div>
+<div class="title">Example 113. Mapper using custom condition check method with <code>@TargetPropertyName</code> and <code>@SourcePropertyName</code></div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8022,7 +8256,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>The generated mapper with <code>@TargetPropertyName</code> and <code>@SourcePropertyName</code> will look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 111. Custom condition check in generated implementation</div>
+<div class="title">Example 114. Custom condition check in generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8112,7 +8346,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>If we want to only map cars that have an id provided then we can do something like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 112. Mapper using custom condition source parameter check method</div>
+<div class="title">Example 115. Mapper using custom condition source parameter check method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8147,7 +8381,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>The generated mapper will look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 113. Custom condition source parameter check generated implementation</div>
+<div class="title">Example 116. Custom condition source parameter check generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8201,7 +8435,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>Calling applications may require handling of exceptions when calling a mapping method. These exceptions could be thrown by hand-written logic and by the generated built-in mapping methods or type-conversions of MapStruct. When the calling application requires handling of exceptions, a throws clause can be defined in the mapping method:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 114. Mapper using custom method declaring checked exception</div>
+<div class="title">Example 117. Mapper using custom method declaring checked exception</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8226,7 +8460,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>The hand written logic might look like this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 115. Custom mapping method declaring checked exception</div>
+<div class="title">Example 118. Custom mapping method declaring checked exception</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8271,7 +8505,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>MapStruct now, wraps the <code>FatalException</code> in a <code>try-catch</code> block and rethrows an unchecked <code>RuntimeException</code>. MapStruct delegates handling of the <code>GearException</code> to the application logic because it is defined as throws clause in the <code>carToCarDto</code> method:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 116. try-catch block in generated implementation</div>
+<div class="title">Example 119. try-catch block in generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8334,7 +8568,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>Method-level configuration annotations such as <code>@Mapping</code>, <code>@BeanMapping</code>, <code>@IterableMapping</code>, etc., can be <strong>inherited</strong> from one mapping method to a <strong>similar</strong> method using the annotation <code>@InheritConfiguration</code>:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 117. Update method inheriting its configuration</div>
+<div class="title">Example 120. Update method inheriting its configuration</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8405,7 +8639,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>In the example below, there is no need to write the inverse mapping manually. Think of a case where there are several mappings, so writing the inverse ones can be cumbersome and error prone.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 118. Inverse mapping method inheriting its configuration and ignoring some of them</div>
+<div class="title">Example 121. Inverse mapping method inheriting its configuration and ignoring some of them</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8490,7 +8724,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>The <code>@MapperConfig</code> annotation has the same attributes as the <code>@Mapper</code> annotation. Any attributes not given via <code>@Mapper</code> will be inherited from the shared configuration. Attributes specified in <code>@Mapper</code> take precedence over the attributes specified via the referenced configuration class. List properties such as <code>uses</code> are simply combined:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 119. Mapper configuration class and mapper using it</div>
+<div class="title">Example 122. Mapper configuration class and mapper using it</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8543,7 +8777,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>The interface holding the <code>@MapperConfig</code> annotation may also declare <strong>prototypes</strong> of mapping methods that can be used to inherit method-level mapping annotations from. Such prototype methods are not meant to be implemented or used as part of the mapper API.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 120. Mapper configuration class with prototype methods</div>
+<div class="title">Example 123. Mapper configuration class with prototype methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8648,7 +8882,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>To apply a decorator to a mapper class, specify it using the <code>@DecoratedWith</code> annotation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 121. Applying a decorator</div>
+<div class="title">Example 124. Applying a decorator</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8686,7 +8920,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>The <code>PersonMapperDecorator</code> shown below customizes the <code>personToPersonDto()</code>. It sets an additional attribute which is not present in the source type of the mapping. The <code>addressToAddressDto()</code> method is not customized.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 122. Implementing a decorator</div>
+<div class="title">Example 125. Implementing a decorator</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8742,7 +8976,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>When using <code>@DecoratedWith</code> on a mapper with component model <code>spring</code>, the generated implementation of the original mapper is annotated with the Spring annotation <code>@Qualifier("delegate")</code>. To autowire that bean in your decorator, add that qualifier annotation as well:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 123. Spring-based decorator</div>
+<div class="title">Example 126. Spring-based decorator</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8785,7 +9019,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>The generated class that extends the decorator is annotated with Spring&#8217;s <code>@Primary</code> annotation. To autowire the decorated mapper in the application, nothing special needs to be done:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 124. Using a decorated mapper</div>
+<div class="title">Example 127. Using a decorated mapper</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8807,7 +9041,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>JSR 330 doesn&#8217;t specify qualifiers and only allows to specifically name the beans. Hence, the generated implementation of the original mapper is annotated with <code>@Named("fully-qualified-name-of-generated-implementation")</code> (please note that when using a decorator, the class name of the mapper implementation ends with an underscore). To inject that bean in your decorator, add the same annotation to the delegate field (e.g. by copy/pasting it from the generated class):</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 125. JSR 330 based decorator</div>
+<div class="title">Example 128. JSR 330 based decorator</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8850,7 +9084,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>Unlike with the other component models, the usage site must be aware if a mapper is decorated or not, as for decorated mappers, the parameterless <code>@Named</code> annotation must be added to select the decorator to be injected:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 126. Using a decorated mapper with JSR 330</div>
+<div class="title">Example 129. Using a decorated mapper with JSR 330</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8878,7 +9112,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>Callback methods can be implemented in the abstract mapper itself, in a type reference in <code>Mapper#uses</code>, or in a type used as <code>@Context</code> parameter.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 127. Mapper with @BeforeMapping and @AfterMapping hooks</div>
+<div class="title">Example 130. Mapper with @BeforeMapping and @AfterMapping hooks</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8985,7 +9219,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>As with mapping methods, it is possible to specify type parameters for before/after-mapping methods.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 128. Mapper with @AfterMapping hook that returns a non-null value</div>
+<div class="title">Example 131. Mapper with @AfterMapping hook that returns a non-null value</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9162,7 +9396,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>MapStruct offers the possibility to override the <code>AccessorNamingStrategy</code> via the Service Provider Interface (SPI). A nice example is the use of the fluent API on the source object <code>GolfPlayer</code> and <code>GolfPlayerDto</code> below.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 129. Source object GolfPlayer with fluent API.</div>
+<div class="title">Example 132. Source object GolfPlayer with fluent API.</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9220,7 +9454,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 130. Source object GolfPlayerDto with fluent API.</div>
+<div class="title">Example 133. Source object GolfPlayerDto with fluent API.</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9281,7 +9515,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>We want <code>GolfPlayer</code> to be mapped to a target object <code>GolfPlayerDto</code> similar like we 'always' do this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 131. Source object with fluent API.</div>
+<div class="title">Example 134. Source object with fluent API.</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9316,7 +9550,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>This can be achieved with implementing the SPI <code>org.mapstruct.ap.spi.AccessorNamingStrategy</code> as in the following example. Here&#8217;s an implemented <code>org.mapstruct.ap.spi.AccessorNamingStrategy</code>:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 132. CustomAccessorNamingStrategy</div>
+<div class="title">Example 135. CustomAccessorNamingStrategy</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9417,7 +9651,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 </table>
 </div>
 <div class="exampleblock">
-<div class="title">Example 133. Source object</div>
+<div class="title">Example 136. Source object</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9449,7 +9683,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 134. Target object</div>
+<div class="title">Example 137. Target object</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9481,7 +9715,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 135. Mapper definition</div>
+<div class="title">Example 138. Mapper definition</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9506,7 +9740,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 <p>We want to exclude the <code>NestedTarget</code> from the automatic sub-mapping method generation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 136. CustomMappingExclusionProvider</div>
+<div class="title">Example 139. CustomMappingExclusionProvider</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9562,7 +9796,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 A nice example is to provide support for a custom builder strategy.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 137. Custom Builder Provider which disables Builder support</div>
+<div class="title">Example 140. Custom Builder Provider which disables Builder support</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9608,7 +9842,7 @@ For example all enums which implement an interface named <code>CustomEnumMarker<
 and the default value for them when mapping from <code>null</code> is <code>UNSPECIFIED</code></p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 138. Normal Enum</div>
+<div class="title">Example 141. Normal Enum</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9628,7 +9862,7 @@ and the default value for them when mapping from <code>null</code> is <code>UNSP
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 139. Custom marker enum</div>
+<div class="title">Example 142. Custom marker enum</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9655,7 +9889,7 @@ and the default value for them when mapping from <code>null</code> is <code>UNSP
 <p>We want <code>CheeseType</code> and <code>CustomCheeseType</code> to be mapped without the need to manually define the value mappings:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 140. Custom enum mapping</div>
+<div class="title">Example 143. Custom enum mapping</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9685,7 +9919,7 @@ and the default value for them when mapping from <code>null</code> is <code>UNSP
 Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 141. Custom enum naming strategy</div>
+<div class="title">Example 144. Custom enum naming strategy</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9766,7 +10000,7 @@ Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</
 <p>The generated code then for the <code>CheeseMapper</code> looks like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 142. Generated CheeseTypeMapper</div>
+<div class="title">Example 145. Generated CheeseTypeMapper</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9803,16 +10037,6 @@ Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</
 30
 31
 32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
 </pre></td>
   <td class="code"><pre><span class="directive">public</span> <span class="type">class</span> <span class="class">CheeseTypeMapperImpl</span> <span class="directive">implements</span> CheeseTypeMapper {
 
@@ -9822,17 +10046,12 @@ Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</
             <span class="keyword">return</span> <span class="predefined-constant">null</span>;
         }
 
-        CheeseType cheeseType;
-
-        <span class="keyword">switch</span> ( cheese ) {
-            <span class="keyword">case</span> UNRECOGNIZED: cheeseType = <span class="predefined-constant">null</span>;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> CUSTOM_BRIE: cheeseType = CheeseType.BRIE;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> CUSTOM_ROQUEFORT: cheeseType = CheeseType.ROQUEFORT;
-            <span class="keyword">break</span>;
-            <span class="keyword">default</span>: <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + cheese );
-        }
+        CheeseType cheeseType = <span class="keyword">switch</span> ( cheese ) {
+            <span class="keyword">case</span> UNSPECIFIED -&gt; <span class="predefined-constant">null</span>;
+            <span class="keyword">case</span> CUSTOM_BRIE -&gt; CheeseType.BRIE;
+            <span class="keyword">case</span> CUSTOM_ROQUEFORT -&gt; CheeseType.ROQUEFORT;
+            <span class="keyword">case</span> UNRECOGNIZED -&gt; <span class="predefined-constant">null</span>;
+        };
 
         <span class="keyword">return</span> cheeseType;
     }
@@ -9843,15 +10062,10 @@ Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</
             <span class="keyword">return</span> CustomCheeseType.UNSPECIFIED;
         }
 
-        CustomCheeseType customCheeseType;
-
-        <span class="keyword">switch</span> ( cheese ) {
-            <span class="keyword">case</span> BRIE: customCheeseType = CustomCheeseType.CUSTOM_BRIE;
-            <span class="keyword">break</span>;
-            <span class="keyword">case</span> ROQUEFORT: customCheeseType = CustomCheeseType.CUSTOM_ROQUEFORT;
-            <span class="keyword">break</span>;
-            <span class="keyword">default</span>: <span class="keyword">throw</span> <span class="keyword">new</span> <span class="exception">IllegalArgumentException</span>( <span class="string"><span class="delimiter">&quot;</span><span class="content">Unexpected enum constant: </span><span class="delimiter">&quot;</span></span> + cheese );
-        }
+        CustomCheeseType customCheeseType = <span class="keyword">switch</span> ( cheese ) {
+            <span class="keyword">case</span> BRIE -&gt; CustomCheeseType.CUSTOM_BRIE;
+            <span class="keyword">case</span> ROQUEFORT -&gt; CustomCheeseType.CUSTOM_ROQUEFORT;
+        };
 
         <span class="keyword">return</span> customCheeseType;
     }
@@ -9872,7 +10086,7 @@ Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</
 A nice example is to provide support for a custom transformation strategy.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 143. Custom Enum Transformation Strategy which lower-cases the value and applies a suffix</div>
+<div class="title">Example 146. Custom Enum Transformation Strategy which lower-cases the value and applies a suffix</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9924,7 +10138,7 @@ A nice example is to provide support for a custom transformation strategy.</p>
 to the individual SPIs, by implementing <code>AdditionalSupportedOptionsProvider</code> via the Service Provider Interface (SPI).</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 144. Custom Additional Supported Options Provider that declares <code>myorg.custom.defaultNullEnumConstant</code> as an option to pass through</div>
+<div class="title">Example 147. Custom Additional Supported Options Provider that declares <code>myorg.custom.defaultNullEnumConstant</code> as an option to pass through</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9966,7 +10180,7 @@ to the individual SPIs, by implementing <code>AdditionalSupportedOptionsProvider
 implementation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 145. Example maven configuration with additional options</div>
+<div class="title">Example 148. Example maven configuration with additional options</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10005,7 +10219,7 @@ implementation.</p>
 <p>Your custom SPI implementations can then access this configured value via <code>MapStructProcessingEnvironment#getOptions()</code>.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 146. Accessing your custom options</div>
+<div class="title">Example 149. Accessing your custom options</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10170,7 +10384,7 @@ This resolves the compilation issues of Lombok and MapStruct modules.</p>
 <p>The set up using Maven or Gradle does not differ from what is described in <a href="#setup">Set up</a>. Additionally, you need to provide Lombok dependencies.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 147. Maven configuration</div>
+<div class="title">Example 150. Maven configuration</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10234,7 +10448,7 @@ This resolves the compilation issues of Lombok and MapStruct modules.</p>
 </pre></td>
   <td class="code"><pre>
 <span class="tag">&lt;properties&gt;</span>
-    <span class="tag">&lt;org.mapstruct.version&gt;</span>1.7.0.Beta2<span class="tag">&lt;/org.mapstruct.version&gt;</span>
+    <span class="tag">&lt;org.mapstruct.version&gt;</span>1.7.0.RC1<span class="tag">&lt;/org.mapstruct.version&gt;</span>
     <span class="tag">&lt;org.projectlombok.version&gt;</span>1.18.16<span class="tag">&lt;/org.projectlombok.version&gt;</span>
     <span class="tag">&lt;maven.compiler.source&gt;</span>1.8<span class="tag">&lt;/maven.compiler.source&gt;</span>
     <span class="tag">&lt;maven.compiler.target&gt;</span>1.8<span class="tag">&lt;/maven.compiler.target&gt;</span>
@@ -10294,7 +10508,7 @@ This resolves the compilation issues of Lombok and MapStruct modules.</p>
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 148. Gradle configuration (3.4 and later)</div>
+<div class="title">Example 151. Gradle configuration (3.4 and later)</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10328,7 +10542,7 @@ dependencies {
 <p>The usage combines what you already know from <a href="#defining-mapper">Defining a mapper</a> and Lombok.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 149. Usage of MapStruct with Lombok</div>
+<div class="title">Example 152. Usage of MapStruct with Lombok</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10404,7 +10618,7 @@ dependencies {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-06-27 06:54:46 UTC
+Last updated 2026-12-18 00:14:20 UTC
 </div>
 </div>
 </body>
