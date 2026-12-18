@@ -6,7 +6,23 @@
     <description>Recent content in news on MapStruct</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 27 Jun 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://mapstruct.org/tags/news/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://mapstruct.org/tags/news/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Consistent nullability across the generated code: MapStruct 1.7.0.RC1 is out</title>
+      <link>http://mapstruct.org/news/2026-12-18-mapstruct-1_7_0_RC1-is-out/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://mapstruct.org/news/2026-12-18-mapstruct-1_7_0_RC1-is-out/</guid>
+      <description>&lt;p&gt;It&amp;rsquo;s my pleasure to announce the first Release Candidate of MapStruct 1.7.&lt;/p&gt;
+&lt;p&gt;This release builds upon the JSpecify support from 1.7.0.Beta2 and makes nullability a first-class part of how MapStruct generates code:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Nullability is used consistently across the generated code: method calls, conversions, collections, maps, arrays and value mappings&lt;/li&gt;
+&lt;li&gt;JSpecify nullness annotations in the generated code&lt;/li&gt;
+&lt;li&gt;Built-in conversion between &lt;code&gt;OffsetDateTime&lt;/code&gt; / &lt;code&gt;OffsetTime&lt;/code&gt; and &lt;code&gt;String&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Support for the Kotlin &lt;code&gt;no-arg&lt;/code&gt; compiler plugin (e.g. &lt;code&gt;kotlin(&amp;quot;plugin.jpa&amp;quot;)&lt;/code&gt;) with Kotlin 2.3&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    
     <item>
       <title>JSpecify nullness support, configurable mapper accessibility, and much more: MapStruct 1.7.0.Beta2 is out</title>
       <link>http://mapstruct.org/news/2026-06-27-mapstruct-1_7_0_Beta2-is-out/</link>

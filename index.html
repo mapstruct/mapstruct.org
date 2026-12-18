@@ -270,6 +270,33 @@ public void shouldMapCarToDto() {
             
             
                 <article class="uk-article ms-article-compact">
+    <h3 class="uk-h3">Consistent nullability across the generated code: MapStruct 1.7.0.RC1 is out</h3>
+
+<p class="uk-article-meta ms-article-author">
+    <time>December 18, 2026</time>
+</p>
+
+
+    <div>
+        <p>It&rsquo;s my pleasure to announce the first Release Candidate of MapStruct 1.7.</p>
+<p>This release builds upon the JSpecify support from 1.7.0.Beta2 and makes nullability a first-class part of how MapStruct generates code:</p>
+<ul>
+<li>Nullability is used consistently across the generated code: method calls, conversions, collections, maps, arrays and value mappings</li>
+<li>JSpecify nullness annotations in the generated code</li>
+<li>Built-in conversion between <code>OffsetDateTime</code> / <code>OffsetTime</code> and <code>String</code></li>
+<li>Support for the Kotlin <code>no-arg</code> compiler plugin (e.g. <code>kotlin(&quot;plugin.jpa&quot;)</code>) with Kotlin 2.3</li>
+</ul>
+    </div>
+
+    <div>
+        
+            <a href="http://mapstruct.org/news/2026-12-18-mapstruct-1_7_0_RC1-is-out/">Read more...</a>
+        
+    </div>
+</article>
+
+            
+                <article class="uk-article ms-article-compact">
     <h3 class="uk-h3">JSpecify nullness support, configurable mapper accessibility, and much more: MapStruct 1.7.0.Beta2 is out</h3>
 
 <p class="uk-article-meta ms-article-author">
@@ -318,38 +345,6 @@ public void shouldMapCarToDto() {
     <div>
         
             <a href="http://mapstruct.org/news/2026-02-01-mapstruct-1_7_0_Beta1-is-out/">Read more...</a>
-        
-    </div>
-</article>
-
-            
-                <article class="uk-article ms-article-compact">
-    <h3 class="uk-h3">MapStruct Spring Extensions 2.0.0 released</h3>
-
-<p class="uk-article-meta ms-article-author">
-    <time>November 15, 2025</time>
-</p>
-
-
-    <div>
-        <p>It is my pleasure to announce the next official release of MapStruct Spring Extensions.
-What started out as a <a href="https://stackoverflow.com/q/58081224/3361467">StackOverflow question</a> turned into its
-own <a href="https://github.com/mapstruct/mapstruct-spring-extensions">(sub-)project</a> within the MapStruct organization.</p>
-<p>Changes in this release:</p>
-<ul>
-<li>The minimum requirements for applying these extensions are now Java 17 and Spring 6.</li>
-<li>Exclusive use of <code>jakarta.annotation.PostConstruct</code> instead of having a default option of the legacy <code>javax.annotation.PostConstruct</code>.</li>
-</ul>
-<p>Including the annotations and extensions defined in this project will generate a class acting as bridge between
-MapStruct&rsquo;s conventions and Spring'
-s <a href="https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#core-convert-ConversionService-API">ConversionService API</a>
-that in turn can be added to any Mapper&rsquo;s <code>uses</code> attribute. See
-the <a href="https://github.com/mapstruct/mapstruct-spring-extensions/tree/master/examples">examples</a> for details.</p>
-    </div>
-
-    <div>
-        
-            <a href="http://mapstruct.org/news/2025-11-15-mapstruct-spring-extensions-2-0-0-released/">Read more...</a>
         
     </div>
 </article>

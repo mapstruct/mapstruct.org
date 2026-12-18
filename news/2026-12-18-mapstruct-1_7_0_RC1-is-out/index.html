@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Consistent nullability across the generated code: MapStruct 1.7.0.RC1 is out &ndash; MapStruct</title>
+        <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="/css/uikit.gradient.min.css" />
+        <link rel="stylesheet" href="/css/prettify.css" />
+        <link rel="stylesheet" href="/css/font-awesome.css" />
+        <link rel="stylesheet" href="/css/styles.css" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato" />
+        <link rel="alternate" href="/news/index.xml" type="application/rss+xml" title="MapStruct" />
+        <script src="/js/jquery-3.1.1.min.js"></script>
+        <script src="/js/uikit.min.js"></script>
+        <script type="text/javascript" src="/js/google-code-prettify/prettify.js"></script>
+
+        
+<script type="application/javascript">
+var doNotTrack = false;
+if (!doNotTrack) {
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-41136939-1', 'auto');
+	
+	ga('send', 'pageview');
+}
+</script>
+    </head>
+
+    <body>
+        <nav class="uk-navbar uk-margin-large-bottom uk-navbar-attached">
+            <a class="uk-navbar-brand ms-hidden-small ms-navbar-brand" href="/">MapStruct</a>
+            <ul class="uk-navbar-nav ms-hidden-small">
+            
+
+    <li class="uk-active">
+    <a href="/news/"> News </a>
+    </li>
+
+    <li>
+    <a href="/documentation/installation/">Documentation</a>
+    </li>
+
+    <li>
+    <a href="/community/getting-help/">Community</a>
+    </li>
+
+    <li>
+    <a href="/development/contributing/">Development</a>
+    </li>
+
+    <li>
+    <a href="/sponsor/"> Sponsor </a>
+    </li>
+
+    <li>
+    <a href="/faq/"> FAQ </a>
+    </li>
+
+    <li>
+    <a href="https://github.com/mapstruct/mapstruct"><i class='fa fa-github fa-lg'></i> Code &amp; Issues </a>
+    </li>
+
+            </ul>
+            <a href="#nav-small" class="ms-visible-small uk-navbar-toggle" data-uk-offcanvas="{mode:'slide'}"></a>
+            <a class="uk-navbar-brand uk-navbar-center ms-visible-small ms-navbar-brand" href="/">MapStruct</a>
+        </nav>
+
+        <div id="nav-small" class="uk-offcanvas">
+            <div class="uk-offcanvas-bar">
+                <ul class="uk-nav uk-nav-offcanvas" data-uk-nav>
+                
+
+    <li class="uk-active">
+    <a href="/news/"> News </a>
+    </li>
+
+    <li>
+    <a href="/documentation/installation/">Documentation</a>
+    </li>
+
+    <li>
+    <a href="/community/getting-help/">Community</a>
+    </li>
+
+    <li>
+    <a href="/development/contributing/">Development</a>
+    </li>
+
+    <li>
+    <a href="/sponsor/"> Sponsor </a>
+    </li>
+
+    <li>
+    <a href="/faq/"> FAQ </a>
+    </li>
+
+    <li>
+    <a href="https://github.com/mapstruct/mapstruct"><i class='fa fa-github fa-lg'></i> Code &amp; Issues </a>
+    </li>
+
+                </ul>
+            </div>
+        </div>
+
+
+
+
+<div class="uk-container uk-container-center uk-margin-top uk-margin-large-bottom">
+    <div class="uk-grid">
+        <div class="uk-width-medium-1-4">
+            <div class="ms-aside">
+            
+    <ul class="uk-nav uk-nav-side">
+    <li class="uk-nav-header">Latest News</li>
+</ul>
+<ul class="uk-nav uk-nav-sub">
+    
+    <li><a href="http://mapstruct.org/news/2026-12-18-mapstruct-1_7_0_RC1-is-out/">Consistent nullability across the generated code: MapStruct 1.7.0.RC1 is out</a></li>
+    
+    <li><a href="http://mapstruct.org/news/2026-06-27-mapstruct-1_7_0_Beta2-is-out/">JSpecify nullness support, configurable mapper accessibility, and much more: MapStruct 1.7.0.Beta2 is out</a></li>
+    
+    <li><a href="http://mapstruct.org/news/2026-02-01-mapstruct-1_7_0_Beta1-is-out/">Native Optional support, improved Kotlin Support, and much more: MapStruct 1.7.0.Beta1 is out</a></li>
+    
+    <li><a href="http://mapstruct.org/news/2025-11-15-mapstruct-spring-extensions-2-0-0-released/">MapStruct Spring Extensions 2.0.0 released</a></li>
+    
+    <li><a href="http://mapstruct.org/news/2025-03-14-mapstruct-spring-extensions-1-1-3-released/">MapStruct Spring Extensions 1.1.3 released</a></li>
+    
+    <li><a href="http://mapstruct.org/news/2024-11-09-mapstruct-1_6_3_bug-fix-released/">MapStruct 1.6.3 bug fix released</a></li>
+    
+    <li><a href="http://mapstruct.org/news/2024-09-15-mapstruct-1_6_1_bug-fix-released/">MapStruct 1.6.1 bug fix released</a></li>
+    
+</ul>
+
+
+            </div>
+        </div>
+        <div class="uk-width-medium-3-4 ms-main">
+            
+<article class="uk-article">
+    <p class="uk-article-meta ms-article-date">
+    <time>December 18, 2026</time>
+</p>
+
+<h1 class="uk-article-title"><a href="http://mapstruct.org/news/2026-12-18-mapstruct-1_7_0_RC1-is-out/">Consistent nullability across the generated code: MapStruct 1.7.0.RC1 is out</a></h1>
+
+<p class="uk-article-meta ms-article-author">
+    By <b>Filip Hrisafov</b> under 
+    <span class="uk-badge">
+    
+        release
+    </span>
+    
+    <span class="uk-badge">
+    
+        news
+    </span>
+    
+</p>
+
+    <div>
+        <div><p>It&rsquo;s my pleasure to announce the first Release Candidate of MapStruct 1.7.</p>
+<p>This release builds upon the JSpecify support from 1.7.0.Beta2 and makes nullability a first-class part of how MapStruct generates code:</p>
+<ul>
+<li>Nullability is used consistently across the generated code: method calls, conversions, collections, maps, arrays and value mappings</li>
+<li>JSpecify nullness annotations in the generated code</li>
+<li>Built-in conversion between <code>OffsetDateTime</code> / <code>OffsetTime</code> and <code>String</code></li>
+<li>Support for the Kotlin <code>no-arg</code> compiler plugin (e.g. <code>kotlin(&quot;plugin.jpa&quot;)</code>) with Kotlin 2.3</li>
+</ul>
+<p>Please note that this release contains some <a href="#behaviour-changes">behaviour changes</a> around how <code>null</code> values are handled.
+Since this is a Release Candidate, now is the perfect time to try it out and let us know if something does not work as expected.</p>
+<p>Altogether, not less than <a href="https://github.com/mapstruct/mapstruct/issues?q=milestone%3A1.7.0.RC1">17 issues</a> were fixed for this release.</p>
+<p>This would not have been possible without our fantastic community of contributors:</p>
+<ul>
+<li><a href="https://github.com/hduelme">@hduelme</a></li>
+<li><a href="https://github.com/MoXuToS">@MoXuToS</a></li>
+<li><a href="https://github.com/obabichevjb">@obabichevjb</a></li>
+<li><a href="https://github.com/RaniAgus">@RaniAgus</a></li>
+<li><a href="https://github.com/sakshichitnis27">@sakshichitnis27</a></li>
+</ul>
+<p>Thank you everyone for all your hard work!</p>
+<p>We are also accepting donations through <a href="https://opencollective.com/mapstruct">Open Collective</a> or <a href="https://github.com/sponsors/mapstruct">GitHub</a>.
+We&rsquo;d like to thank all the supporters that supported us with donations in this period:</p>
+<ul>
+<li><a href="https://github.com/cybozu">Cybozu</a></li>
+<li><a href="https://github.com/foal">@foal</a></li>
+<li><a href="https://github.com/vemaeg">VEMA eG</a></li>
+</ul>
+<p>Enough of the pep talk, let&rsquo;s take a closer look at some of the new features and enhancements!</p>
+<h3 id="consistent-nullability-across-the-generated-code"><a class="ms-header-link" href="#consistent-nullability-across-the-generated-code"><i class="fa fa-link"></i></a>Consistent nullability across the generated code</h3>
+<p>In 1.7.0.Beta2 we added support for JSpecify nullness annotations for property mappings and mapping methods.
+In this release, nullability became part of the MapStruct model, which means that MapStruct now uses it everywhere in the generated code.</p>
+<h4 id="method-calls"><a class="ms-header-link" href="#method-calls"><i class="fa fa-link"></i></a>Method calls</h4>
+<p>When MapStruct calls a method, such as a mapping method of the mapper, a method of a used mapper or a built-in conversion method, it only passes <code>null</code> to it when the parameter accepts <code>null</code>.
+If the parameter is <code>@NonNull</code> and the value can be <code>null</code>, a null check is added before the call.</p>
+<p>When the result of a method is passed on to a second method or to a conversion, the result of the first method can be <code>null</code> while the second step does not accept <code>null</code>.
+In that case MapStruct generates a private helper method that only applies the second step to a non-null result, e.g.</p>
+<pre class="prettyprint linenums lang-java">
+@Mapper
+public interface CarMapper {
+
+    @Named(&#34;seats&#34;)
+    default @Nullable Integer parseSeats(@Nullable String seats) {
+        return seats == null || seats.isEmpty() ? null : Integer.valueOf( seats );
+    }
+
+    @Mapping(target = &#34;seatCount&#34;, source = &#34;seats&#34;, qualifiedByName = &#34;seats&#34;) // long seatCount
+    void updateCarDto(Car car, @MappingTarget CarDto carDto);
+}
+</pre>
+
+<p>Will generate something like:</p>
+<pre class="prettyprint linenums lang-java">
+// GENERATED CODE
+public class CarMapperImpl implements CarMapper {
+
+    @Override
+    public void updateCarDto(Car car, CarDto carDto) {
+        if ( car == null ) {
+            return;
+        }
+
+        Long seatCount = parseSeatsTolong( car.getSeats() );
+        if ( seatCount != null ) {
+            carDto.setSeatCount( seatCount );
+        }
+    }
+
+    private Long parseSeatsTolong(String seats) {
+        Integer integer = parseSeats( seats );
+        if ( integer == null ) {
+            return null;
+        }
+        return integer.longValue();
+    }
+}
+</pre>
+
+<p>Previously, this would have resulted in a <code>NullPointerException</code> when <code>parseSeats</code> returned <code>null</code>.</p>
+<h4 id="collections-maps-arrays-and-streams"><a class="ms-header-link" href="#collections-maps-arrays-and-streams"><i class="fa fa-link"></i></a>Collections, maps, arrays and streams</h4>
+<p>When mapping the elements of an iterable, array, stream or map requires a conversion or a method that does not accept <code>null</code>, a <code>null</code> element is now mapped to <code>null</code>, instead of being passed to the conversion or the method.
+This way the target has the same size as the source, e.g. mapping <code>[1, null, 3]</code> from <code>List&lt;Integer&gt;</code> to <code>List&lt;String&gt;</code> results in <code>[&quot;1&quot;, null, &quot;3&quot;]</code>.</p>
+<pre class="prettyprint linenums lang-java">
+// GENERATED CODE
+for ( Integer integer : integers ) {
+    if ( integer != null ) {
+        set.add( String.valueOf( integer ) );
+    }
+    else {
+        set.add( null );
+    }
+}
+</pre>
+
+<p>For maps, this applies to both keys and values.</p>
+<h4 id="arrays"><a class="ms-header-link" href="#arrays"><i class="fa fa-link"></i></a>Arrays</h4>
+<p>The nullability of array component types is now taken into account, following the <a href="https://jspecify.dev/docs/user-guide/">JSpecify rules</a>:</p>
+<ul>
+<li><code>@Nullable String[]</code>: the elements can be <code>null</code>, the array itself is <code>@NonNull</code> (in a <code>@NullMarked</code> scope)</li>
+<li><code>String @Nullable []</code>: the array itself can be <code>null</code>, the elements are <code>@NonNull</code> (in a <code>@NullMarked</code> scope)</li>
+</ul>
+<h4 id="value-mappings"><a class="ms-header-link" href="#value-mappings"><i class="fa fa-link"></i></a>Value mappings</h4>
+<ul>
+<li>If the source parameter of a value mapping method is <code>@NonNull</code>, no null check is generated for the source. A <code>@ValueMapping(source = MappingConstants.NULL, ...)</code> can never be applied in that case, so a warning is reported.</li>
+<li>If the return type is <code>@NonNull</code>, a compilation error is reported when the method could return <code>null</code>.</li>
+</ul>
+<h4 id="auxiliary-parameters"><a class="ms-header-link" href="#auxiliary-parameters"><i class="fa fa-link"></i></a>Auxiliary parameters</h4>
+<p>The nullability of auxiliary parameters, such as <code>@Context</code> parameters, is now taken into account as well.</p>
+<h3 id="jspecify-annotations-in-the-generated-code"><a class="ms-header-link" href="#jspecify-annotations-in-the-generated-code"><i class="fa fa-link"></i></a>JSpecify annotations in the generated code</h3>
+<p>When JSpecify is on the compile classpath, MapStruct now adds JSpecify nullness annotations to the generated code:</p>
+<ul>
+<li><code>@NonNull</code> on parameters and return types that are known to be non-null, e.g. the parameters of generated helper and built-in conversion methods</li>
+<li><code>@Nullable</code> on parameters and return types that are known to be nullable, when the generated code lies within a <code>@NullMarked</code> scope</li>
+<li><code>@NullMarked</code> or <code>@NullUnmarked</code> on the generated class or method, where the corresponding scope annotation is used in the source code</li>
+</ul>
+<p>This way, tools like <a href="https://github.com/uber/NullAway">NullAway</a> can check the generated code as well.</p>
+<p>Note that this only depends on JSpecify being on the compile classpath, so it also applies to mappers that do not use JSpecify themselves, e.g. when JSpecify is on the classpath transitively through Guava or Spring 7.
+You can use the <code>mapstruct.disableJSpecify</code> processor option to disable all JSpecify-driven behavior.</p>
+<p>For more details have a look at the <a href="https://mapstruct.org/documentation/dev/reference/html/#jspecify-nullness-annotations">JSpecify nullness annotations</a> section of the reference guide.</p>
+<h3 id="enhancements"><a class="ms-header-link" href="#enhancements"><i class="fa fa-link"></i></a>Enhancements</h3>
+<ul>
+<li>Add built-in conversions between <code>OffsetDateTime</code> / <code>OffsetTime</code> and <code>String</code>, which support <code>dateFormat</code>.</li>
+</ul>
+<h3 id="bug-fixes"><a class="ms-header-link" href="#bug-fixes"><i class="fa fa-link"></i></a>Bug fixes</h3>
+<ul>
+<li>With Kotlin 2.3.0, kapt exposes the parameterless constructor generated by the Kotlin <code>no-arg</code> compiler plugin (e.g. through <code>kotlin(&quot;plugin.jpa&quot;)</code>). MapStruct used that constructor, which resulted in no properties being mapped for entities with only <code>val</code> properties. MapStruct now ignores deprecated secondary constructors of Kotlin types (requires <code>kotlin-metadata-jvm</code> on the annotation processor path).</li>
+<li>JSpecify: <code>@NullMarked</code> scope was not detected for constructor and setter parameters.</li>
+<li>Fix uncompilable code due to a stale local variable for a nested source property in update methods.</li>
+</ul>
+<h3 id="behaviour-changes"><a class="ms-header-link" href="#behaviour-changes"><i class="fa fa-link"></i></a>Behaviour changes</h3>
+<h4 id="no-npe-when-a-method-returns-null-for-a-primitive-target"><a class="ms-header-link" href="#no-npe-when-a-method-returns-null-for-a-primitive-target"><i class="fa fa-link"></i></a>No NPE when a method returns <code>null</code> for a primitive target</h4>
+<p>When a method returns a wrapper type (e.g. <code>Integer</code>) and the result is used for a primitive target (e.g. <code>long</code>), the result is now null-checked.
+Previously, a <code>null</code> result resulted in a <code>NullPointerException</code>.
+Now the target is treated like for any other <code>null</code> source: the setter is not called (an update method keeps the existing value) unless the <code>NullValuePropertyMappingStrategy</code> says otherwise.</p>
+<h4 id="conversions-are-not-applied-to-a-null-result-of-a-method"><a class="ms-header-link" href="#conversions-are-not-applied-to-a-null-result-of-a-method"><i class="fa fa-link"></i></a>Conversions are not applied to a <code>null</code> result of a method</h4>
+<p>When a method is combined with a conversion (e.g. a method returning <code>Integer</code> and the <code>Integer</code> to <code>String</code> conversion), the conversion is only applied when the method returns a non-null value.
+Previously, the conversion was applied to <code>null</code> as well, e.g. <code>String.valueOf( null )</code> resulted in <code>&quot;null&quot;</code>, and conversions like <code>new BigDecimal( null )</code> resulted in a <code>NullPointerException</code>.</p>
+<h4 id="null-elements-in-iterables-arrays-streams-and-maps"><a class="ms-header-link" href="#null-elements-in-iterables-arrays-streams-and-maps"><i class="fa fa-link"></i></a><code>null</code> elements in iterables, arrays, streams and maps</h4>
+<p>As described above, a <code>null</code> element is now mapped to <code>null</code>, instead of being passed to a conversion or a method that does not accept <code>null</code>.
+Previously, this resulted in <code>&quot;null&quot;</code> for <code>String.valueOf</code>, or in an exception, e.g. a <code>NumberFormatException</code> for <code>Integer.parseInt( null )</code>.
+Only when a stream is mapped to an array whose component type is known to be <code>@NonNull</code>, <code>null</code> elements are filtered out.</p>
+<h4 id="jspecify-annotations-in-the-generated-code-1"><a class="ms-header-link" href="#jspecify-annotations-in-the-generated-code-1"><i class="fa fa-link"></i></a>JSpecify annotations in the generated code</h4>
+<p>As described above, the generated code contains JSpecify annotations when JSpecify is on the compile classpath.
+Use the <code>mapstruct.disableJSpecify</code> processor option to disable this.</p>
+<h3 id="download"><a class="ms-header-link" href="#download"><i class="fa fa-link"></i></a>Download</h3>
+<p>This concludes our tour through MapStruct 1.7 RC1.
+If you&rsquo;d like to try out the features described above, you can fetch the new release from Maven Central using the following GAV coordinates:</p>
+<ul>
+<li>Annotation JAR: <a href="http://search.maven.org/#artifactdetails%7Corg.mapstruct%7Cmapstruct%7C1.7.0.RC1%7Cjar">org.mapstruct:mapstruct:1.7.0.RC1</a></li>
+<li>Annotation processor JAR: <a href="http://search.maven.org/#artifactdetails%7Corg.mapstruct%7Cmapstruct-processor%7C1.7.0.RC1%7Cjar">org.mapstruct:mapstruct-processor:1.7.0.RC1</a></li>
+</ul>
+<p>Alternatively, you can get ZIP and TAR.GZ distribution bundles - containing all the JARs, documentation etc. - <a href="https://github.com/mapstruct/mapstruct/releases/tag/1.7.0.RC1">from GitHub</a>.</p>
+<p>If you run into any trouble or would like to report a bug, feature request or similar, use the following channels to get in touch:</p>
+<ul>
+<li>Get help in our <a href="https://github.com/mapstruct/mapstruct/discussions">GitHub Discussions</a> or <a href="https://stackoverflow.com/questions/tagged/mapstruct">StackOverflow</a></li>
+<li>Report bugs and feature requests via the <a href="https://github.com/mapstruct/mapstruct/issues">issue tracker</a></li>
+<li>Follow <a href="https://twitter.com/GetMapStruct">@GetMapStruct</a> on Twitter</li>
+</ul></div>
+    </div>
+    <div>
+        <ul class="uk-pagination">
+            
+            <li class="uk-disabled">
+                <span><i class="uk-icon-angle-double-left"></i></span>
+            </li>
+            
+            
+            <li>
+                <a href="/news/2026-06-27-mapstruct-1_7_0_Beta2-is-out/" title="JSpecify nullness support, configurable mapper accessibility, and much more: MapStruct 1.7.0.Beta2 is out"><i class="uk-icon-angle-double-right"></i></a>
+            </li>
+            
+
+        </ul>
+    </div>
+
+    <div>
+        <div id="disqus_thread"></div>
+<script type="text/javascript">
+
+(function() {
+    
+    
+    if (window.location.hostname == "localhost")
+        return;
+
+    var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+    var disqus_shortname = 'mapstruct';
+    dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+})();
+</script>
+<noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="http://disqus.com/" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+    </div>
+</article>
+
+        </div>
+    </div>
+</div>
+
+        <div class="ms-footer">
+            <div class="uk-container uk-container-center uk-vertical-align uk-height-1-1">
+                <div class="uk-vertical-align-middle uk-width-1-1">
+                    <div class="uk-grid-small" >
+                        <div class="uk-width-1-1 ">
+                            <ul class="uk-subnav uk-subnav-line uk-flex-center ms-subnav-footer">
+                                <li><a class="ms-link-footer" href="/documentation/installation">Documentation</a></li>
+                                <li><a class="ms-link-footer" href="https://github.com/mapstruct/mapstruct">Source Code</a></li>
+                                <li><a class="ms-link-footer" href="https://github.com/mapstruct/mapstruct/discussions">Discussions</a></li>
+                                <li><a class="ms-link-footer" href="https://gitter.im/mapstruct/mapstruct-users">Gitter</a></li>
+                                <li><a class="ms-link-footer" href="https://stackoverflow.com/questions/tagged/mapstruct">StackOverflow</a></li>
+                                <li><a class="ms-link-footer" href="https://twitter.com/GetMapStruct">Twitter</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="uk-grid">
+                        <div class="uk-width-1-1 ms-subnav-footer">
+                            © The MapStruct authors 2026
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+           prettyPrint();
+        </script>
+    </body>
+</html>
+
