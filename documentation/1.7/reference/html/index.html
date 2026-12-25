@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.15">
 <meta name="author" content="Gunnar Morling, Andreas Gudian, Sjaak Derksen, Filip Hrisafov and the MapStruct community">
-<title>MapStruct 1.7.0.RC1 Reference Guide</title>
+<title>MapStruct 1.7.0 Reference Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -537,10 +537,10 @@ ga('send', 'pageview');
 </head>
 <body class="article toc2 toc-right">
 <div id="header">
-<h1>MapStruct 1.7.0.RC1 Reference Guide</h1>
+<h1>MapStruct 1.7.0 Reference Guide</h1>
 <div class="details">
 <span id="author" class="author">Gunnar Morling, Andreas Gudian, Sjaak Derksen, Filip Hrisafov and the MapStruct community</span><br>
-<span id="revdate">2026-12-18</span>
+<span id="revdate">2026-12-25</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -787,7 +787,7 @@ or, better yet, help the community and send a pull request for fixing it!</p>
 </pre></td>
   <td class="code"><pre>...
 <span class="tag">&lt;properties&gt;</span>
-    <span class="tag">&lt;org.mapstruct.version&gt;</span>1.7.0.RC1<span class="tag">&lt;/org.mapstruct.version&gt;</span>
+    <span class="tag">&lt;org.mapstruct.version&gt;</span>1.7.0<span class="tag">&lt;/org.mapstruct.version&gt;</span>
 <span class="tag">&lt;/properties&gt;</span>
 ...
 <span class="tag">&lt;dependencies&gt;</span>
@@ -931,8 +931,8 @@ dependencies {
 <span class="tag">&lt;javac</span>
     <span class="attribute-name">srcdir</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">src/main/java</span><span class="delimiter">&quot;</span></span>
     <span class="attribute-name">destdir</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">target/classes</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">classpath</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">path/to/mapstruct-1.7.0.RC1.jar</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
-    <span class="tag">&lt;compilerarg</span> <span class="attribute-name">line</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">-processorpath path/to/mapstruct-processor-1.7.0.RC1.jar</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
+    <span class="attribute-name">classpath</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">path/to/mapstruct-1.7.0.jar</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
+    <span class="tag">&lt;compilerarg</span> <span class="attribute-name">line</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">-processorpath path/to/mapstruct-processor-1.7.0.jar</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
     <span class="tag">&lt;compilerarg</span> <span class="attribute-name">line</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">-s target/generated-sources</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
 <span class="tag">&lt;/javac&gt;</span>
 ...</pre></td>
@@ -3533,6 +3533,40 @@ i.e. You can map from <code>Map&lt;String, Integer&gt;</code> where for each pro
 </tr>
 </table>
 </div>
+<div class="paragraph">
+<p>A dot in <code>Mapping#source</code> separates nested properties.
+If a key of the map contains a dot, escape the dot with a backslash.
+In Java the backslash itself has to be escaped as well:</p>
+</div>
+<div class="exampleblock">
+<div class="title">Example 40. Mapping a map key that contains a dot</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><table class="CodeRay"><tr>
+  <td class="line-numbers"><pre>1
+2
+3
+4
+5
+6
+7
+</pre></td>
+  <td class="code"><pre><span class="annotation">@Mapper</span>
+<span class="directive">public</span> <span class="type">interface</span> <span class="class">CustomerMapper</span> {
+
+    <span class="annotation">@Mapping</span>(target = <span class="string"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>, source = <span class="string"><span class="delimiter">&quot;</span><span class="content">customer</span><span class="char">\\</span><span class="content">.name</span><span class="delimiter">&quot;</span></span>)
+    Customer toCustomer(<span class="predefined-type">Map</span>&lt;<span class="predefined-type">String</span>, <span class="predefined-type">String</span>&gt; map);
+
+}</pre></td>
+</tr></table></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The name is read with <code>map.get( "customer.name" )</code>.</p>
+</div>
 <div class="admonitionblock warning">
 <table>
 <tr>
@@ -3559,7 +3593,7 @@ Using the <code>@AnnotateWith</code> annotation you can generate an annotation a
 <p>For example Apache Camel has a <code>@Converter</code> annotation which you can apply to generated mappers using the <code>@AnnotateWith</code> annotation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 40. AnnotateWith source example</div>
+<div class="title">Example 41. AnnotateWith source example</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3589,7 +3623,7 @@ Using the <code>@AnnotateWith</code> annotation you can generate an annotation a
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 41. AnnotateWith generated mapper</div>
+<div class="title">Example 42. AnnotateWith generated mapper</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3632,7 +3666,7 @@ to deal with Javadoc validation constraints.</p>
 <p>Consider the following example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 42. Javadoc annotation example</div>
+<div class="title">Example 43. Javadoc annotation example</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3664,7 +3698,7 @@ to deal with Javadoc validation constraints.</p>
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 43. Javadoc annotated generated mapper</div>
+<div class="title">Example 44. Javadoc annotated generated mapper</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3703,7 +3737,7 @@ to deal with Javadoc validation constraints.</p>
 <p>The entire Javadoc comment block can be provided directly as well.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 44. Javadoc annotation example with the entire Javadoc comment block provided directly</div>
+<div class="title">Example 45. Javadoc annotation example with the entire Javadoc comment block provided directly</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3744,7 +3778,7 @@ to deal with Javadoc validation constraints.</p>
 <p>Or using Text blocks:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 45. Javadoc annotation example with the entire Javadoc comment block provided directly using Text blocks</div>
+<div class="title">Example 46. Javadoc annotation example with the entire Javadoc comment block provided directly using Text blocks</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3797,7 +3831,7 @@ to deal with Javadoc validation constraints.</p>
 <p>When not using a DI framework, Mapper instances can be retrieved via the <code>org.mapstruct.factory.Mappers</code> class. Just invoke the <code>getMapper()</code> method, passing the interface type of the mapper to return:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 46. Using the Mappers factory</div>
+<div class="title">Example 47. Using the Mappers factory</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3814,7 +3848,7 @@ to deal with Javadoc validation constraints.</p>
 <p>By convention, a mapper interface should define a member called <code>INSTANCE</code> which holds a single instance of the mapper type:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 47. Declaring an instance of a mapper (interface)</div>
+<div class="title">Example 48. Declaring an instance of a mapper (interface)</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3841,7 +3875,7 @@ to deal with Javadoc validation constraints.</p>
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 48. Declaring an instance of a mapper (abstract class)</div>
+<div class="title">Example 49. Declaring an instance of a mapper (abstract class)</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3871,7 +3905,7 @@ to deal with Javadoc validation constraints.</p>
 <p>This pattern makes it very easy for clients to use mapper objects without repeatedly instantiating new instances:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 49. Accessing a mapper</div>
+<div class="title">Example 50. Accessing a mapper</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3899,7 +3933,7 @@ CarDto dto = CarMapper.INSTANCE.carToCarDto( car );</pre></td>
 <p>Currently there is support for CDI and Spring (the latter either via its custom annotations or using the JSR 330 annotations). See <a href="#configuration-options">Configuration options</a> for the allowed values of the <code>componentModel</code> attribute which are the same as for the <code>mapstruct.defaultComponentModel</code> processor option and constants are defined in a class <code>MappingConstants.ComponentModel</code>.  In both cases the required annotations will be added to the generated mapper implementations classes in order to make the same subject to dependency injection. The following shows an example using CDI:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 50. A mapper using the CDI component model</div>
+<div class="title">Example 51. A mapper using the CDI component model</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3925,7 +3959,7 @@ CarDto dto = CarMapper.INSTANCE.carToCarDto( car );</pre></td>
 <p>The generated mapper implementation will be marked with the <code>@ApplicationScoped</code> annotation and thus can be injected into fields, constructor arguments etc. using the <code>@Inject</code> annotation:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 51. Obtaining a mapper via dependency injection</div>
+<div class="title">Example 52. Obtaining a mapper via dependency injection</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -3951,7 +3985,7 @@ CarDto dto = CarMapper.INSTANCE.carToCarDto( car );</pre></td>
 This can be done by either providing the injection strategy via <code>@Mapper</code> or <code>@MapperConfig</code> annotation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 52. Using constructor injection</div>
+<div class="title">Example 53. Using constructor injection</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4082,7 +4116,7 @@ In that case utilize the <code>InjectionStrategy#SETTER</code> strategy.</p>
 </ul>
 </div>
 <div class="exampleblock">
-<div class="title">Example 53. Conversion from int to String</div>
+<div class="title">Example 54. Conversion from int to String</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4132,7 +4166,7 @@ In that case utilize the <code>InjectionStrategy#SETTER</code> strategy.</p>
 </ul>
 </div>
 <div class="exampleblock">
-<div class="title">Example 54. Conversion from BigDecimal to String</div>
+<div class="title">Example 55. Conversion from BigDecimal to String</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4171,7 +4205,7 @@ In that case utilize the <code>InjectionStrategy#SETTER</code> strategy.</p>
 </ul>
 </div>
 <div class="exampleblock">
-<div class="title">Example 55. Conversion from Date to String</div>
+<div class="title">Example 56. Conversion from Date to String</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4344,7 +4378,7 @@ The same conversion rules apply, with MapStruct automatically handling the wrapp
 <p>In this case just define a mapping method for the referenced object type as well:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 56. Mapper with one mapping method using another</div>
+<div class="title">Example 57. Mapper with one mapping method using another</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4494,7 +4528,7 @@ Therefore this can be addressed in a mapping rule: <code>@Mapping(target="fish.k
 This tells MapStruct to deviate from looking for a name <code>kind</code> at this level and map it to <code>type</code>.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 57. Mapper controlling nested beans mappings I</div>
+<div class="title">Example 58. Mapper controlling nested beans mappings I</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4545,7 +4579,7 @@ In that case MapStruct would again generate a method continuing to map.
 Such is demonstrated in the next example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 58. Mapper controlling nested beans mappings II</div>
+<div class="title">Example 59. Mapper controlling nested beans mappings II</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4651,7 +4685,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 <p>The remainder of the fields could be mapped the regular way: using mappings defined defined by means of <code>@Mapping</code> annotations.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 59. Manually implemented mapping method</div>
+<div class="title">Example 60. Manually implemented mapping method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4747,7 +4781,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 <p>For instance the <code>Car</code> class might contain an attribute <code>manufacturingDate</code> while the corresponding DTO attribute is of type String. In order to map this attribute, you could implement a mapper class like this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 60. Manually implemented mapper class</div>
+<div class="title">Example 61. Manually implemented mapper class</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4796,7 +4830,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 <p>In the <code>@Mapper</code> annotation at the <code>CarMapper</code> interface reference the <code>DateMapper</code> class like this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 61. Referencing another mapper class</div>
+<div class="title">Example 62. Referencing another mapper class</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4836,7 +4870,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 <p>e.g.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 62. Example classes for the passing target type example</div>
+<div class="title">Example 63. Example classes for the passing target type example</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4892,7 +4926,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 63. Mapping method expecting mapping target type as parameter</div>
+<div class="title">Example 64. Mapping method expecting mapping target type as parameter</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -4947,7 +4981,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 <p>MapStruct will then generate something like this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 64. Generated code</div>
+<div class="title">Example 65. Generated code</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5019,7 +5053,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 <p>For generated code to call a method that is declared with <code>@Context</code> parameters, the declaration of the mapping method being generated needs to contain at least those (or assignable) <code>@Context</code> parameters as well. The generated code will not create new instances of missing <code>@Context</code> parameters nor will it pass a literal <code>null</code> instead.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 65. Using <code>@Context</code> parameters for passing data down to hand-written property mapping methods</div>
+<div class="title">Example 66. Using <code>@Context</code> parameters for passing data down to hand-written property mapping methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5044,7 +5078,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 <p>MapStruct will then generate something like this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 66. Generated code</div>
+<div class="title">Example 67. Generated code</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5098,7 +5132,7 @@ This means that it is possible for MapStruct not to report unmapped target prope
 </td>
 <td class="content">
 <div class="paragraph">
-<p>When working with JAXB, e.g. when converting a <code>String</code> to a corresponding <code>JAXBElement&lt;String&gt;</code>, MapStruct will take the <code>scope</code> and <code>name</code> attributes of <code>@XmlElementDecl</code> annotations into account when looking for a mapping method. This makes sure that the created <code>JAXBElement</code> instances will have the right QNAME value. You can find a test which maps JAXB objects <a href="https://github.com/mapstruct/mapstruct/blob/1.7.0.RC1/integrationtest/src/test/resources/jaxbTest/src/test/java/org/mapstruct/itest/jaxb/JaxbBasedMapperTest.java">here</a>.</p>
+<p>When working with JAXB, e.g. when converting a <code>String</code> to a corresponding <code>JAXBElement&lt;String&gt;</code>, MapStruct will take the <code>scope</code> and <code>name</code> attributes of <code>@XmlElementDecl</code> annotations into account when looking for a mapping method. This makes sure that the created <code>JAXBElement</code> instances will have the right QNAME value. You can find a test which maps JAXB objects <a href="https://github.com/mapstruct/mapstruct/blob/1.7.0/integrationtest/src/test/resources/jaxbTest/src/test/java/org/mapstruct/itest/jaxb/JaxbBasedMapperTest.java">here</a>.</p>
 </div>
 </td>
 </tr>
@@ -5118,7 +5152,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>So, let&#8217;s say there is a hand-written method to map titles with a <code>String</code> return type and <code>String</code> argument amongst many other referenced mappers with the same <code>String</code> return type  - <code>String</code> argument signature:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 67. Several mapping methods with identical source and target types</div>
+<div class="title">Example 68. Several mapping methods with identical source and target types</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5153,7 +5187,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>And a mapper using this handwritten mapper, in which source and target have a property 'title' that should be mapped:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 68. Mapper causing an ambiguous mapping method error</div>
+<div class="title">Example 69. Mapper causing an ambiguous mapping method error</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5183,7 +5217,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>Enter the qualifier approach:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 69. Declaring a qualifier type</div>
+<div class="title">Example 70. Declaring a qualifier type</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5212,7 +5246,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>And, some qualifiers to indicate which translator to use to map from source language to target language:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 70. Declaring qualifier types for mapping methods</div>
+<div class="title">Example 71. Declaring qualifier types for mapping methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5265,7 +5299,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>Then, using the qualifiers, the mapping could look like this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 71. Mapper using qualifiers</div>
+<div class="title">Example 72. Mapper using qualifiers</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5291,7 +5325,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 72. Custom mapper qualifying the methods it provides</div>
+<div class="title">Example 73. Custom mapper qualifying the methods it provides</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5374,7 +5408,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>In many occasions, declaring a new annotation to aid the selection process can be too much for what you try to achieve. For those situations, MapStruct has the <code>@Named</code> annotation. This annotation is a pre-defined qualifier (annotated with <code>@Qualifier</code> itself) and can be used to name a Mapper or, more directly a mapping method by means of its value. The same example above would look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 73. Custom mapper, annotating the methods to qualify by means of <code>@Named</code></div>
+<div class="title">Example 74. Custom mapper, annotating the methods to qualify by means of <code>@Named</code></div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5412,7 +5446,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 74. Mapper using named</div>
+<div class="title">Example 75. Mapper using named</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5458,7 +5492,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>Please note that the <code>Mapping#defaultValue</code> is in essence a <code>String</code>, which needs to be converted to the <code>Mapping#target</code>. Providing a <code>Mapping#qualifiedByName</code> or <code>Mapping#qualifiedBy</code> will force MapStruct to use that method. If you want different behavior for the <code>Mapping#defaultValue</code>, then please provide an appropriate mapping method. This mapping method needs to transforms a <code>String</code> into the desired type of <code>Mapping#target</code> and also be annotated so that it can be found by the <code>Mapping#qualifiedByName</code> or <code>Mapping#qualifiedBy</code>.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 75. Mapper using defaultValue</div>
+<div class="title">Example 76. Mapper using defaultValue</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5495,7 +5529,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>In the above example in case that category is null, the method <code>CategoryToString( Enum.valueOf( Category.class, "DEFAULT" ) )</code> will be called and the result will be set to the category field.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 76. Mapper using defaultValue and default method.</div>
+<div class="title">Example 77. Mapper using defaultValue and default method.</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5545,7 +5579,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>If the above mentioned methods do not work there is the option to use <code>defaultExpression</code> to set the default value.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 77. Mapper using defaultExpression</div>
+<div class="title">Example 78. Mapper using defaultExpression</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5591,7 +5625,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>The generated code will contain a loop which iterates over the source collection, converts each element and puts it into the target collection. If a mapping method for the collection element types is found in the given mapper or the mapper it uses, this method is invoked to perform the element conversion. Alternatively, if an implicit conversion for the source and target element types exists, this conversion routine will be invoked. The following shows an example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 78. Mapper with collection mapping methods</div>
+<div class="title">Example 79. Mapper with collection mapping methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5624,7 +5658,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>The generated implementation of the <code>integerSetToStringSet</code> performs the conversion from <code>Integer</code> to <code>String</code> for each element, while the generated <code>carsToCarDtos()</code> method invokes the <code>carToCarDto()</code> method for each contained element as shown in the following:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 79. Generated collection mapping methods</div>
+<div class="title">Example 80. Generated collection mapping methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5712,7 +5746,7 @@ Multiple qualifiers can be ‘stuck onto’ a method and mapping.</p>
 <p>Note that MapStruct will look for a collection mapping method with matching parameter and return type, when mapping a collection-typed attribute of a bean, e.g. from <code>Car#passengers</code> (of type <code>List&lt;Person&gt;</code>) to <code>CarDto#passengers</code> (of type <code>List&lt;PersonDto&gt;</code>).</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 80. Usage of collection mapping method to map a bean property</div>
+<div class="title">Example 81. Usage of collection mapping method to map a bean property</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5733,7 +5767,7 @@ carDto.setPassengers( personsToPersonDtos( car.getPassengers() ) );
 <p>Some frameworks and libraries only expose JavaBeans getters but no setters for collection-typed properties. Types generated from an XML schema using JAXB adhere to this pattern by default. In this case the generated code for mapping such a property invokes its getter and adds all the mapped elements:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 81. Usage of an adding method for collection mapping</div>
+<div class="title">Example 82. Usage of an adding method for collection mapping</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5760,6 +5794,9 @@ carDto.getPassengers().addAll( personsToPersonDtos( car.getPassengers() ) );
 <div class="paragraph">
 <p>It is not allowed to declare mapping methods with an iterable source (from a java package) and a non-iterable target or the other way around. An error will be raised when detecting this situation.</p>
 </div>
+<div class="paragraph">
+<p>The exception is a bean mapping method that maps the iterable source itself to a target property, either because the names match or through a <code>@Mapping</code>, e.g. <code>Wrapper map(Collection&lt;String&gt; items)</code> where <code>Wrapper</code> has a property <code>items</code>.</p>
+</div>
 </td>
 </tr>
 </table>
@@ -5770,7 +5807,7 @@ carDto.getPassengers().addAll( personsToPersonDtos( car.getPassengers() ) );
 <p>Also map-based mapping methods are supported. The following shows an example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 82. Map mapping method</div>
+<div class="title">Example 83. Map mapping method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -5795,7 +5832,7 @@ carDto.getPassengers().addAll( personsToPersonDtos( car.getPassengers() ) );
 <p>Similar to iterable mappings, the generated code will iterate through the source map, convert each value and key (either by means of an implicit conversion or by invoking another mapping method) and put them into the target map:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 83. Generated implementation of map mapping method</div>
+<div class="title">Example 84. Generated implementation of map mapping method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6048,7 +6085,7 @@ provided <code>Stream</code> into an <code>Iterable</code>/array. If a mapping m
 element types exists, then this conversion will be done in <code>Stream#map()</code>. The following shows an example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 84. Mapper with stream mapping methods</div>
+<div class="title">Example 85. Mapper with stream mapping methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6083,7 +6120,7 @@ each element, while the generated <code>carsToCarDtos()</code> method invokes th
 element as shown in the following:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 85. Generated stream mapping methods</div>
+<div class="title">Example 86. Generated stream mapping methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6170,7 +6207,7 @@ collection when doing <code>Stream</code> to <code>Iterable</code> mapping.</p>
 <p>The following shows an example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 86. Enum mapping method</div>
+<div class="title">Example 87. Enum mapping method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6206,7 +6243,7 @@ collection when doing <code>Stream</code> to <code>Iterable</code> mapping.</p>
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 87. Enum mapping method result</div>
+<div class="title">Example 88. Enum mapping method result</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6313,7 +6350,7 @@ mapping method will throw an <code>IllegalStateException</code> if for some reas
 <p>The following code snippets exemplify the use of the aforementioned constants.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 88. Enum mapping method, <code>&lt;NULL&gt;</code> and <code>&lt;ANY_REMAINING&gt;</code></div>
+<div class="title">Example 89. Enum mapping method, <code>&lt;NULL&gt;</code> and <code>&lt;ANY_REMAINING&gt;</code></div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6349,7 +6386,7 @@ mapping method will throw an <code>IllegalStateException</code> if for some reas
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 89. Enum mapping method result, <code>&lt;NULL&gt;</code> and <code>&lt;ANY_REMAINING&gt;</code></div>
+<div class="title">Example 90. Enum mapping method result, <code>&lt;NULL&gt;</code> and <code>&lt;ANY_REMAINING&gt;</code></div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6402,7 +6439,7 @@ mapping method will throw an <code>IllegalStateException</code> if for some reas
 <p><strong>Note:</strong> MapStruct would have refrained from mapping the <code>RETAIL</code> and <code>B2B</code> when <code>&lt;ANY_UNMAPPED&gt;</code> was used instead of <code>&lt;ANY_REMAINING&gt;</code>.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 90. Enum mapping method with <code>&lt;THROW_EXCEPTION&gt;</code></div>
+<div class="title">Example 91. Enum mapping method with <code>&lt;THROW_EXCEPTION&gt;</code></div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6436,7 +6473,7 @@ mapping method will throw an <code>IllegalStateException</code> if for some reas
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 91. Enum mapping method with <code>&lt;THROW_EXCEPTION&gt;</code> result</div>
+<div class="title">Example 92. Enum mapping method with <code>&lt;THROW_EXCEPTION&gt;</code> result</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6542,7 +6579,7 @@ However, there are cases where the source enum needs to be transformed before do
 E.g. a suffix needs to be applied to map from the source into the target enum.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 92. Enum types</div>
+<div class="title">Example 93. Enum types</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6576,7 +6613,7 @@ E.g. a suffix needs to be applied to map from the source into the target enum.</
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 93. Enum mapping method with custom name transformation strategy</div>
+<div class="title">Example 94. Enum mapping method with custom name transformation strategy</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6610,7 +6647,7 @@ E.g. a suffix needs to be applied to map from the source into the target enum.</
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 94. Enum mapping method with custom name transformation strategy result</div>
+<div class="title">Example 95. Enum mapping method with custom name transformation strategy result</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6731,7 +6768,7 @@ This allows <code>@ValueMapping</code> to be used on other (user defined) annota
 For example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 95. Custom value mapping annotations</div>
+<div class="title">Example 96. Custom value mapping annotations</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6756,7 +6793,7 @@ For example:</p>
 <p>It can be used to describe some common value mapping relationships to avoid duplicate declarations, as in the following example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 96. Using custom combination annotations</div>
+<div class="title">Example 97. Using custom combination annotations</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6803,7 +6840,7 @@ For example:</p>
 <p>To make use of custom factories register them via <code>@Mapper#uses()</code> as described in <a href="#invoking-other-mappers">Invoking other mappers</a>, or implement them directly in your mapper. When creating the target object of a bean mapping, MapStruct will look for a parameterless method, a method annotated with <code>@ObjectFactory</code>, or a method with only one <code>@TargetType</code> parameter that returns the required target type and invoke this method instead of calling the default constructor:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 97. Custom object factories</div>
+<div class="title">Example 98. Custom object factories</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -6944,7 +6981,7 @@ For example:</p>
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 98. Custom object factories with update methods</div>
+<div class="title">Example 99. Custom object factories with update methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7080,7 +7117,7 @@ Source objects can be added as parameters in the same way as for mapping method.
 annotation is necessary to let MapStruct know that the given method is only a factory method.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 99. Custom object factories with <code>@ObjectFactory</code></div>
+<div class="title">Example 100. Custom object factories with <code>@ObjectFactory</code></div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7123,7 +7160,7 @@ In all other cases, constant or default values are subject to type conversion ei
 <p>A mapping with a constant must not include a reference to a source property. The following example shows some mappings using default values and constants:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 100. Mapping method with default values and constants</div>
+<div class="title">Example 101. Mapping method with default values and constants</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7179,7 +7216,7 @@ The String <code>"Constant Value"</code> is set as is to the target property <co
 <p>The example below demonstrates how two source properties can be mapped to one target:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 101. Mapping method using an expression</div>
+<div class="title">Example 102. Mapping method using an expression</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7212,7 +7249,7 @@ The String <code>"Constant Value"</code> is set as is to the target property <co
 <p>The example demonstrates how the source properties <code>time</code> and <code>format</code> are composed into one target property <code>TimeAndFormat</code>. Please note that the fully qualified package name is specified because MapStruct does not take care of the import of the <code>TimeAndFormat</code> class (unless it&#8217;s used otherwise explicitly in the <code>SourceTargetMapper</code>). This can be resolved by defining <code>imports</code> on the <code>@Mapper</code> annotation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 102. Declaring an import</div>
+<div class="title">Example 103. Declaring an import</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7258,7 +7295,7 @@ The String <code>"Constant Value"</code> is set as is to the target property <co
 <p>The example below demonstrates how a default expression can be used to set a value when the source attribute is not present (e.g. is <code>null</code>):</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 103. Mapping method using a default expression</div>
+<div class="title">Example 104. Mapping method using a default expression</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7300,7 +7337,7 @@ The String <code>"Constant Value"</code> is set as is to the target property <co
 Suppose an <code>Apple</code> and a <code>Banana</code>, which are both specializations of <code>Fruit</code>.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 104. Specifying the sub class mappings of a fruit mapping</div>
+<div class="title">Example 105. Specifying the sub class mappings of a fruit mapping</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7344,7 +7381,7 @@ Adding the missing (<code>@SubclassMapping</code>) for it will fix that.</p>
 The exception class needs a constructor that takes the exception message as a single <code>String</code> argument.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 105. Throwing a custom exception for unknown subclasses</div>
+<div class="title">Example 106. Throwing a custom exception for unknown subclasses</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7420,7 +7457,7 @@ The same issue exists for the <code>@Context</code> and <code>@TargetType</code>
 <p>When result types have an inheritance relation, selecting either mapping method (<code>@Mapping</code>) or a factory method (<code>@BeanMapping</code>) can become ambiguous. Suppose an Apple and a Banana, which are both specializations of Fruit.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 106. Specifying the result type of a bean mapping method</div>
+<div class="title">Example 107. Specifying the result type of a bean mapping method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7787,7 +7824,7 @@ If the parameter is <code>@NonNull</code> and the value can be <code>null</code>
 In that case MapStruct generates a private helper method that only applies the second step to a non-null result:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 107. Mapper combining a method with a conversion</div>
+<div class="title">Example 108. Mapper combining a method with a conversion</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -7821,7 +7858,7 @@ In that case MapStruct generates a private helper method that only applies the s
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 108. Generated helper method</div>
+<div class="title">Example 109. Generated helper method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8015,7 +8052,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>e.g. if you only want to map a String property when it is not <code>null</code> and not empty then you can do something like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 109. Mapper using custom condition check method</div>
+<div class="title">Example 110. Mapper using custom condition check method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8050,7 +8087,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>The generated mapper will look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 110. Custom condition check in generated implementation</div>
+<div class="title">Example 111. Custom condition check in generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8105,7 +8142,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>When using this in combination with an update mapping method it will replace the <code>null-check</code> there, for example:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 111. Update mapper using custom condition check method</div>
+<div class="title">Example 112. Update mapper using custom condition check method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8140,7 +8177,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>The generated update mapper will look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 112. Custom condition check in generated implementation</div>
+<div class="title">Example 113. Custom condition check in generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8195,7 +8232,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>Additionally <code>@TargetPropertyName</code> or <code>@SourcePropertyName</code> of type <code>java.lang.String</code> can be used in custom condition check method:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 113. Mapper using custom condition check method with <code>@TargetPropertyName</code> and <code>@SourcePropertyName</code></div>
+<div class="title">Example 114. Mapper using custom condition check method with <code>@TargetPropertyName</code> and <code>@SourcePropertyName</code></div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8256,7 +8293,7 @@ A custom condition method for source parameters is annotated with <code>org.maps
 <p>The generated mapper with <code>@TargetPropertyName</code> and <code>@SourcePropertyName</code> will look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 114. Custom condition check in generated implementation</div>
+<div class="title">Example 115. Custom condition check in generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8329,7 +8366,9 @@ A custom condition method for source parameters is annotated with <code>org.maps
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Methods annotated with <code>@Condition</code> in addition to the value of the source property can also have the source parameter as an input.</p>
+<p>Methods annotated with <code>@Condition</code> in addition to the value of the source property can also have the source parameter as an input.
+A <code>@Condition</code> method that only has the source parameter as input is not applied to properties.
+Use <code>@SourceParameterCondition</code> to check the source parameter before mapping it.</p>
 </div>
 <div class="paragraph">
 <p><code>@TargetPropertyName</code> and <code>@SourcePropertyName</code> parameters can only be used in <code>@Condition</code> methods.</p>
@@ -8346,7 +8385,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>If we want to only map cars that have an id provided then we can do something like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 115. Mapper using custom condition source parameter check method</div>
+<div class="title">Example 116. Mapper using custom condition source parameter check method</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8381,7 +8420,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>The generated mapper will look like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 116. Custom condition source parameter check generated implementation</div>
+<div class="title">Example 117. Custom condition source parameter check generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8435,7 +8474,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>Calling applications may require handling of exceptions when calling a mapping method. These exceptions could be thrown by hand-written logic and by the generated built-in mapping methods or type-conversions of MapStruct. When the calling application requires handling of exceptions, a throws clause can be defined in the mapping method:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 117. Mapper using custom method declaring checked exception</div>
+<div class="title">Example 118. Mapper using custom method declaring checked exception</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8460,7 +8499,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>The hand written logic might look like this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 118. Custom mapping method declaring checked exception</div>
+<div class="title">Example 119. Custom mapping method declaring checked exception</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8505,7 +8544,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>MapStruct now, wraps the <code>FatalException</code> in a <code>try-catch</code> block and rethrows an unchecked <code>RuntimeException</code>. MapStruct delegates handling of the <code>GearException</code> to the application logic because it is defined as throws clause in the <code>carToCarDto</code> method:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 119. try-catch block in generated implementation</div>
+<div class="title">Example 120. try-catch block in generated implementation</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8568,7 +8607,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>Method-level configuration annotations such as <code>@Mapping</code>, <code>@BeanMapping</code>, <code>@IterableMapping</code>, etc., can be <strong>inherited</strong> from one mapping method to a <strong>similar</strong> method using the annotation <code>@InheritConfiguration</code>:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 120. Update method inheriting its configuration</div>
+<div class="title">Example 121. Update method inheriting its configuration</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8639,7 +8678,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>In the example below, there is no need to write the inverse mapping manually. Think of a case where there are several mappings, so writing the inverse ones can be cumbersome and error prone.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 121. Inverse mapping method inheriting its configuration and ignoring some of them</div>
+<div class="title">Example 122. Inverse mapping method inheriting its configuration and ignoring some of them</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8724,7 +8763,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>The <code>@MapperConfig</code> annotation has the same attributes as the <code>@Mapper</code> annotation. Any attributes not given via <code>@Mapper</code> will be inherited from the shared configuration. Attributes specified in <code>@Mapper</code> take precedence over the attributes specified via the referenced configuration class. List properties such as <code>uses</code> are simply combined:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 122. Mapper configuration class and mapper using it</div>
+<div class="title">Example 123. Mapper configuration class and mapper using it</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8777,7 +8816,7 @@ In order to use a more specific condition method you will need to use one of <co
 <p>The interface holding the <code>@MapperConfig</code> annotation may also declare <strong>prototypes</strong> of mapping methods that can be used to inherit method-level mapping annotations from. Such prototype methods are not meant to be implemented or used as part of the mapper API.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 123. Mapper configuration class with prototype methods</div>
+<div class="title">Example 124. Mapper configuration class with prototype methods</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8882,7 +8921,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>To apply a decorator to a mapper class, specify it using the <code>@DecoratedWith</code> annotation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 124. Applying a decorator</div>
+<div class="title">Example 125. Applying a decorator</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8920,7 +8959,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>The <code>PersonMapperDecorator</code> shown below customizes the <code>personToPersonDto()</code>. It sets an additional attribute which is not present in the source type of the mapping. The <code>addressToAddressDto()</code> method is not customized.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 125. Implementing a decorator</div>
+<div class="title">Example 126. Implementing a decorator</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -8976,7 +9015,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>When using <code>@DecoratedWith</code> on a mapper with component model <code>spring</code>, the generated implementation of the original mapper is annotated with the Spring annotation <code>@Qualifier("delegate")</code>. To autowire that bean in your decorator, add that qualifier annotation as well:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 126. Spring-based decorator</div>
+<div class="title">Example 127. Spring-based decorator</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9019,7 +9058,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>The generated class that extends the decorator is annotated with Spring&#8217;s <code>@Primary</code> annotation. To autowire the decorated mapper in the application, nothing special needs to be done:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 127. Using a decorated mapper</div>
+<div class="title">Example 128. Using a decorated mapper</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9041,7 +9080,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>JSR 330 doesn&#8217;t specify qualifiers and only allows to specifically name the beans. Hence, the generated implementation of the original mapper is annotated with <code>@Named("fully-qualified-name-of-generated-implementation")</code> (please note that when using a decorator, the class name of the mapper implementation ends with an underscore). To inject that bean in your decorator, add the same annotation to the delegate field (e.g. by copy/pasting it from the generated class):</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 128. JSR 330 based decorator</div>
+<div class="title">Example 129. JSR 330 based decorator</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9084,7 +9123,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>Unlike with the other component models, the usage site must be aware if a mapper is decorated or not, as for decorated mappers, the parameterless <code>@Named</code> annotation must be added to select the decorator to be injected:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 129. Using a decorated mapper with JSR 330</div>
+<div class="title">Example 130. Using a decorated mapper with JSR 330</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9112,7 +9151,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>Callback methods can be implemented in the abstract mapper itself, in a type reference in <code>Mapper#uses</code>, or in a type used as <code>@Context</code> parameter.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 130. Mapper with @BeforeMapping and @AfterMapping hooks</div>
+<div class="title">Example 131. Mapper with @BeforeMapping and @AfterMapping hooks</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9219,7 +9258,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>As with mapping methods, it is possible to specify type parameters for before/after-mapping methods.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 131. Mapper with @AfterMapping hook that returns a non-null value</div>
+<div class="title">Example 132. Mapper with @AfterMapping hook that returns a non-null value</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9396,7 +9435,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>MapStruct offers the possibility to override the <code>AccessorNamingStrategy</code> via the Service Provider Interface (SPI). A nice example is the use of the fluent API on the source object <code>GolfPlayer</code> and <code>GolfPlayerDto</code> below.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 132. Source object GolfPlayer with fluent API.</div>
+<div class="title">Example 133. Source object GolfPlayer with fluent API.</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9454,7 +9493,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 133. Source object GolfPlayerDto with fluent API.</div>
+<div class="title">Example 134. Source object GolfPlayerDto with fluent API.</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9515,7 +9554,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>We want <code>GolfPlayer</code> to be mapped to a target object <code>GolfPlayerDto</code> similar like we 'always' do this:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 134. Source object with fluent API.</div>
+<div class="title">Example 135. Source object with fluent API.</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9550,7 +9589,7 @@ When working with the component model <code>cdi</code>, use <a href="https://doc
 <p>This can be achieved with implementing the SPI <code>org.mapstruct.ap.spi.AccessorNamingStrategy</code> as in the following example. Here&#8217;s an implemented <code>org.mapstruct.ap.spi.AccessorNamingStrategy</code>:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 135. CustomAccessorNamingStrategy</div>
+<div class="title">Example 136. CustomAccessorNamingStrategy</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9651,7 +9690,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 </table>
 </div>
 <div class="exampleblock">
-<div class="title">Example 136. Source object</div>
+<div class="title">Example 137. Source object</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9683,7 +9722,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 137. Target object</div>
+<div class="title">Example 138. Target object</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9715,7 +9754,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 138. Mapper definition</div>
+<div class="title">Example 139. Mapper definition</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9740,7 +9779,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 <p>We want to exclude the <code>NestedTarget</code> from the automatic sub-mapping method generation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 139. CustomMappingExclusionProvider</div>
+<div class="title">Example 140. CustomMappingExclusionProvider</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9796,7 +9835,7 @@ This means that MapStruct will not try to generate an automatic sub-mapping meth
 A nice example is to provide support for a custom builder strategy.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 140. Custom Builder Provider which disables Builder support</div>
+<div class="title">Example 141. Custom Builder Provider which disables Builder support</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9842,7 +9881,7 @@ For example all enums which implement an interface named <code>CustomEnumMarker<
 and the default value for them when mapping from <code>null</code> is <code>UNSPECIFIED</code></p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 141. Normal Enum</div>
+<div class="title">Example 142. Normal Enum</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9862,7 +9901,7 @@ and the default value for them when mapping from <code>null</code> is <code>UNSP
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 142. Custom marker enum</div>
+<div class="title">Example 143. Custom marker enum</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9889,7 +9928,7 @@ and the default value for them when mapping from <code>null</code> is <code>UNSP
 <p>We want <code>CheeseType</code> and <code>CustomCheeseType</code> to be mapped without the need to manually define the value mappings:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 143. Custom enum mapping</div>
+<div class="title">Example 144. Custom enum mapping</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -9919,7 +9958,7 @@ and the default value for them when mapping from <code>null</code> is <code>UNSP
 Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 144. Custom enum naming strategy</div>
+<div class="title">Example 145. Custom enum naming strategy</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10000,7 +10039,7 @@ Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</
 <p>The generated code then for the <code>CheeseMapper</code> looks like:</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 145. Generated CheeseTypeMapper</div>
+<div class="title">Example 146. Generated CheeseTypeMapper</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10086,7 +10125,7 @@ Here’s an implemented <code>org.mapstruct.ap.spi.EnumMappingStrategy</code>:</
 A nice example is to provide support for a custom transformation strategy.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 146. Custom Enum Transformation Strategy which lower-cases the value and applies a suffix</div>
+<div class="title">Example 147. Custom Enum Transformation Strategy which lower-cases the value and applies a suffix</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10138,7 +10177,7 @@ A nice example is to provide support for a custom transformation strategy.</p>
 to the individual SPIs, by implementing <code>AdditionalSupportedOptionsProvider</code> via the Service Provider Interface (SPI).</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 147. Custom Additional Supported Options Provider that declares <code>myorg.custom.defaultNullEnumConstant</code> as an option to pass through</div>
+<div class="title">Example 148. Custom Additional Supported Options Provider that declares <code>myorg.custom.defaultNullEnumConstant</code> as an option to pass through</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10180,7 +10219,7 @@ to the individual SPIs, by implementing <code>AdditionalSupportedOptionsProvider
 implementation.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 148. Example maven configuration with additional options</div>
+<div class="title">Example 149. Example maven configuration with additional options</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10219,7 +10258,7 @@ implementation.</p>
 <p>Your custom SPI implementations can then access this configured value via <code>MapStructProcessingEnvironment#getOptions()</code>.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 149. Accessing your custom options</div>
+<div class="title">Example 150. Accessing your custom options</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10384,7 +10423,7 @@ This resolves the compilation issues of Lombok and MapStruct modules.</p>
 <p>The set up using Maven or Gradle does not differ from what is described in <a href="#setup">Set up</a>. Additionally, you need to provide Lombok dependencies.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 150. Maven configuration</div>
+<div class="title">Example 151. Maven configuration</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10448,7 +10487,7 @@ This resolves the compilation issues of Lombok and MapStruct modules.</p>
 </pre></td>
   <td class="code"><pre>
 <span class="tag">&lt;properties&gt;</span>
-    <span class="tag">&lt;org.mapstruct.version&gt;</span>1.7.0.RC1<span class="tag">&lt;/org.mapstruct.version&gt;</span>
+    <span class="tag">&lt;org.mapstruct.version&gt;</span>1.7.0<span class="tag">&lt;/org.mapstruct.version&gt;</span>
     <span class="tag">&lt;org.projectlombok.version&gt;</span>1.18.16<span class="tag">&lt;/org.projectlombok.version&gt;</span>
     <span class="tag">&lt;maven.compiler.source&gt;</span>1.8<span class="tag">&lt;/maven.compiler.source&gt;</span>
     <span class="tag">&lt;maven.compiler.target&gt;</span>1.8<span class="tag">&lt;/maven.compiler.target&gt;</span>
@@ -10508,7 +10547,7 @@ This resolves the compilation issues of Lombok and MapStruct modules.</p>
 </div>
 </div>
 <div class="exampleblock">
-<div class="title">Example 151. Gradle configuration (3.4 and later)</div>
+<div class="title">Example 152. Gradle configuration (3.4 and later)</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10542,7 +10581,7 @@ dependencies {
 <p>The usage combines what you already know from <a href="#defining-mapper">Defining a mapper</a> and Lombok.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 152. Usage of MapStruct with Lombok</div>
+<div class="title">Example 153. Usage of MapStruct with Lombok</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
@@ -10618,7 +10657,7 @@ dependencies {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-18 00:14:20 UTC
+Last updated 2026-12-25 19:54:34 UTC
 </div>
 </div>
 </body>
