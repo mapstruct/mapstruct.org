@@ -6,7 +6,26 @@
     <description>Recent content in News on MapStruct</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://mapstruct.org/news/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://mapstruct.org/news/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Native Optional support, JSpecify nullness and improved Kotlin support: MapStruct 1.7.0 is out</title>
+      <link>http://mapstruct.org/news/2026-12-25-mapstruct-1_7_0-is-out/</link>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://mapstruct.org/news/2026-12-25-mapstruct-1_7_0-is-out/</guid>
+      <description>&lt;p&gt;I am very happy to announce the final release of MapStruct 1.7!&lt;/p&gt;
+&lt;p&gt;Besides many bug fixes, the 1.7 release brings some exciting new features:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Native &lt;code&gt;Optional&lt;/code&gt; support&lt;/li&gt;
+&lt;li&gt;JSpecify nullness support, with nullability used consistently across the generated code&lt;/li&gt;
+&lt;li&gt;Improved Kotlin support&lt;/li&gt;
+&lt;li&gt;Configurable accessibility for the generated mapper class&lt;/li&gt;
+&lt;li&gt;Modernized generated code (switch expressions for value mappings, diamond operator, multi-catch)&lt;/li&gt;
+&lt;li&gt;Support for Java 21 Sequenced Collections and ignoring multiple target properties at once&lt;/li&gt;
+&lt;li&gt;New built-in conversions&lt;/li&gt;
+&lt;/ul&gt;</description>
+    </item>
+    
     <item>
       <title>Consistent nullability across the generated code: MapStruct 1.7.0.RC1 is out</title>
       <link>http://mapstruct.org/news/2026-12-18-mapstruct-1_7_0_RC1-is-out/</link>
